@@ -179,7 +179,6 @@
     <button class="btn-dark" style="padding:6px 12px;" onclick="toggleDrawer(false)">✕</button>
   </div>
 
-  <!-- 1. 기간별 예치 이율표 -->
   <div class="acc-layer-1">
     <button class="acc-btn-1" onclick="toggleAcc('accRates')">
       <span data-i18n="menuRatesTitle">1. 기간별 예치 이율표 (HK-BANK 기본 · HKWB +2% · 중도 2%)</span><span>▼</span>
@@ -211,19 +210,16 @@
     </div>
   </div>
 
-  <!-- 2. 백서 100선 -->
   <div class="acc-layer-1">
     <button class="acc-btn-1" onclick="toggleAcc('accWp')"><span data-i18n="menuWpTitle">2. 백서 100선 (10개 챕터 · 100개 조항)</span><span>▼</span></button>
     <div class="acc-body-1" id="accWp"></div>
   </div>
 
-  <!-- 3. FAQ 20선 -->
   <div class="acc-layer-1">
     <button class="acc-btn-1" onclick="toggleAcc('accFaq')"><span data-i18n="menuFaqTitle">3. FAQ 20선</span><span>▼</span></button>
     <div class="acc-body-1" id="accFaq"></div>
   </div>
 
-  <!-- 4. 약관 · 개인정보 · AML/KYC · MiCA · CLARITY · 주요국 자산법 -->
   <div class="acc-layer-1">
     <button class="acc-btn-1" onclick="toggleAcc('accLegal')"><span data-i18n="menuLegalTitle">4. 약관 · 개인정보 · AML/KYC · MiCA · CLARITY · 주요국 자산법</span><span>▼</span></button>
     <div class="acc-body-1" id="accLegal"></div>
@@ -343,7 +339,6 @@
   </section>
 </div>
 
-<!-- 8대 모듈 전용 팝업 -->
 <div class="node-popup-backdrop" id="nodePopupBackdrop" onclick="if(event.target===this)closeNodePopup()">
   <div class="node-popup-win" role="dialog" aria-modal="true" aria-labelledby="nodePopupTitle">
     <div class="node-popup-head">
@@ -358,7 +353,6 @@
   </div>
 </div>
 
-<!-- 8대 연동망 승인 시 호출되는 패턴 인증 모달 (최초 2회 등록 / 이후 1회 즉시 승인) -->
 <div class="node-popup-backdrop" id="patAuthBackdrop" style="z-index:160;" onclick="if(event.target===this)cancelPatternAuth()">
   <div class="node-popup-win" style="width:min(380px, 94vw); text-align:center;" role="dialog" aria-modal="true">
     <div class="node-popup-head">
@@ -521,28 +515,45 @@
     popupSuffix: "Dedicated Popup"
   };
 
-  const LANG_OVERRIDES = {
-    ko: BASE_KO,
-    en: BASE_EN,
-    "zh-CN": { heroTitle: "人类与技术共存的下一代数字金融", dashTitle: "个人资产仪表盘", netTitle: "分布式联动网 (8大模块 · 首次2次设置 / 之后1次验证)", menuWpTitle: "2. 白皮书 100条 (10章)", menuFaqTitle: "3. 常见问题 FAQ 20条", menuLegalTitle: "4. 条款 · 隐私 · AML/KYC · MiCA · CLARITY · 各国资产法", patAuthTitle: "🔐 审批手势图案验证", closeBtn: "关闭", cancelBtn: "取消", sendBtn: "发送" },
-    "zh-TW": { heroTitle: "人類與技術共存的下一代數位金融", dashTitle: "個人資產儀表板", netTitle: "分散式聯動網 (8大模組 · 首次2次設定 / 之後1次驗證)", menuWpTitle: "2. 白皮書 100條 (10章)", menuFaqTitle: "3. 常見問題 FAQ 20條", menuLegalTitle: "4. 條款 · 隱私 · AML/KYC · MiCA · CLARITY · 各國資產法", patAuthTitle: "🔐 審批圖形鎖驗證", closeBtn: "關閉", cancelBtn: "取消", sendBtn: "傳送" },
-    ja: { heroTitle: "人類と技術が共存する次世代デジタル金融", dashTitle: "個人資産ダッシュボード", netTitle: "分散連動網 (8モジュール · 初回2回登録 / 以降1回認証)", menuWpTitle: "2. ホワイトペーパー 100選", menuFaqTitle: "3. FAQ 20選", menuLegalTitle: "4. 規約 · プライバシー · AML/KYC · MiCA · CLARITY · 主要国資産法", patAuthTitle: "🔐 承認パターン認証", closeBtn: "閉じる", cancelBtn: "キャンセル", sendBtn: "送信" },
-    vi: { heroTitle: "Tài chính số thế hệ mới nơi nhân loại và công nghệ cùng tồn tại", dashTitle: "Bảng điều khiển tài sản cá nhân", netTitle: "Mạng lưới phân tán (8 mô-đun · Xác thực mẫu hình)", menuWpTitle: "2. Sách trắng 100 mục", menuFaqTitle: "3. FAQ 20 câu", menuLegalTitle: "4. Điều khoản · Bảo mật · AML/KYC · MiCA · CLARITY", patAuthTitle: "🔐 Xác thực mẫu hình phê duyệt" },
-    es: { heroTitle: "Finanzas digitales de próxima generación donde coexisten humanidad y tecnología", dashTitle: "Panel de Activos Personales", netTitle: "Red Distribuida (8 módulos · Patrón 2x/1x)", menuWpTitle: "2. Libro Blanco (100 cláusulas)", menuFaqTitle: "3. FAQ (20 preguntas)", menuLegalTitle: "4. Términos · Privacidad · AML/KYC · MiCA · CLARITY", patAuthTitle: "🔐 Autenticación por Patrón" },
-    fr: { heroTitle: "Finance numérique de nouvelle génération où l'humanité et la technologie coexistent", dashTitle: "Tableau de bord des actifs", netTitle: "Réseau distribué (8 modules · Schéma 2x/1x)", menuWpTitle: "2. Livre blanc (100 clauses)", menuFaqTitle: "3. FAQ (20 questions)", menuLegalTitle: "4. Conditions · Confidentialité · AML/KYC · MiCA · CLARITY", patAuthTitle: "🔐 Authentification par schéma" },
-    de: { heroTitle: "Digitale Finanzen der nächsten Generation für Mensch und Technologie", dashTitle: "Persönliches Vermögens-Dashboard", netTitle: "Verteiltes Netzwerk (8 Module · Muster 2x/1x)", menuWpTitle: "2. Whitepaper (100 Punkte)", menuFaqTitle: "3. FAQ (20 Fragen)", menuLegalTitle: "4. AGB · Datenschutz · AML/KYC · MiCA · CLARITY", patAuthTitle: "🔐 Muster-Authentifizierung" },
-    ru: { heroTitle: "Цифровые финансы нового поколения для человечества и технологий", dashTitle: "Панель личных активов", netTitle: "Распределённая сеть (8 модулей · Ключ 2x/1x)", menuWpTitle: "2. Белая книга (100 пунктов)", menuFaqTitle: "3. FAQ (20 вопросов)", menuLegalTitle: "4. Условия · Конфиденциальность · AML/KYC · MiCA · CLARITY", patAuthTitle: "🔐 Проверка графического ключа" },
-    ar: { heroTitle: "التمويل الرقمي للجيل القادم حيث يتعايش الإنسان والتكنولوجيا", dashTitle: "لوحة الأصول الشخصية", netTitle: "الشبكة الموزعة (8 وحدات · نمط 2x/1x)", menuWpTitle: "2. الورقة البيضاء (100 بند)", menuFaqTitle: "3. الأسئلة الشائعة (20 سؤال)", menuLegalTitle: "4. الشروط · الخصوصية · AML/KYC · MiCA · CLARITY", patAuthTitle: "🔐 مصادقة نمط الموافقة" },
-    hi: { heroTitle: "अगली पीढ़ी का डिजिटल वित्त जहाँ मानवता और तकनीक साथ चलते हैं", dashTitle: "व्यक्तिगत संपत्ति डैशबोर्ड", netTitle: "वितरित नेटवर्क (8 मॉड्यूल · पैटर्न 2x/1x)", menuWpTitle: "2. श्वेतपत्र (100 बिंदु)", menuFaqTitle: "3. FAQ (20 प्रश्न)", menuLegalTitle: "4. शर्तें · गोपनीयता · AML/KYC · MiCA · CLARITY", patAuthTitle: "🔐 अनुमोदन पैटर्न प्रमाणीकरण" }
+  const NATIVE_PRESETS = {
+    "zh-CN": { heroTitle: "人类与技术共存的下一代数字金融", dashTitle: "个人资产仪表盘", netTitle: "分布式联动网 (8大模块 · 首次2次设置 / 之后1次验证)", menuWpTitle: "2. 白皮书 100条 (10章)", menuFaqTitle: "3. 常见问题 FAQ 20条", menuLegalTitle: "4. 条款 · 隐私 · AML/KYC · MiCA · CLARITY · 各国资产法", patAuthTitle: "🔐 审批手势图案验证", closeBtn: "关闭", cancelBtn: "取消", sendBtn: "发送", n_wallet: "钱包连接", n_transfer: "转账", n_pay: "支付", n_deposit: "存款", n_reward: "奖励", n_ubi: "基本收入", n_lp: "LP质押", n_pi: "PI余额" },
+    "zh-TW": { heroTitle: "人類與技術共存的下一代數位金融", dashTitle: "個人資產儀表板", netTitle: "分散式聯動網 (8大模組 · 首次2次設定 / 之後1次驗證)", menuWpTitle: "2. 白皮書 100條 (10章)", menuFaqTitle: "3. 常見問題 FAQ 20條", menuLegalTitle: "4. 條款 · 隱私 · AML/KYC · MiCA · CLARITY · 各國資產法", patAuthTitle: "🔐 審批圖形鎖驗證", closeBtn: "關閉", cancelBtn: "取消", sendBtn: "傳送", n_wallet: "錢包連線", n_transfer: "轉帳", n_pay: "付款", n_deposit: "存款", n_reward: "獎勵", n_ubi: "基本收入", n_lp: "LP質押", n_pi: "PI餘額" },
+    "ja": { heroTitle: "人類と技術が共存する次世代デジタル金融", dashTitle: "個人資産ダッシュボード", netTitle: "分散連動網 (8モジュール · 初回2回登録 / 以降1回認証)", menuWpTitle: "2. ホワイトペーパー 100選", menuFaqTitle: "3. FAQ 20選", menuLegalTitle: "4. 規約 · プライバシー · AML/KYC · MiCA · CLARITY · 主要国資産法", patAuthTitle: "🔐 承認パターン認証", closeBtn: "閉じる", cancelBtn: "キャンセル", sendBtn: "送信", n_wallet: "ウォレット連携", n_transfer: "送金", n_pay: "決済", n_deposit: "預金", n_reward: "報酬", n_ubi: "ベーシックインカム", n_lp: "LPステーキング", n_pi: "PI残高" },
+    "vi": { heroTitle: "Tài chính số thế hệ mới nơi nhân loại và công nghệ cùng tồn tại", dashTitle: "Bảng điều khiển tài sản cá nhân", netTitle: "Mạng lưới phân tán (8 mô-đun · Xác thực mẫu hình)", menuWpTitle: "2. Sách trắng 100 mục", menuFaqTitle: "3. FAQ 20 câu", menuLegalTitle: "4. Điều khoản · Bảo mật · AML/KYC · MiCA · CLARITY", patAuthTitle: "🔐 Xác thực mẫu hình phê duyệt", n_wallet: "Kết nối ví", n_transfer: "Chuyển tiền", n_pay: "Thanh toán", n_deposit: "Tiền gửi", n_reward: "Phần thưởng", n_ubi: "Thu nhập cơ bản", n_lp: "LP Staking", n_pi: "Số dư PI" },
+    "th": { heroTitle: "การเงินดิจิทัลยุคใหม่ที่มนุษย์และเทคโนโลยีอยู่ร่วมกัน", dashTitle: "แดชบอร์ดสินทรัพย์ส่วนตัว", netTitle: "เครือข่ายกระจายศูนย์ (8 โมดูล)", menuWpTitle: "2. สมุดปกขาว 100 ข้อ", menuFaqTitle: "3. คำถามที่พบบ่อย 20 ข้อ", menuLegalTitle: "4. ข้อกำหนด · ความเป็นส่วนตัว · AML/KYC · MiCA" },
+    "id": { heroTitle: "Keuangan Digital Generasi Baru tempat Manusia & Teknologi Berkoeksistensi", dashTitle: "Dasbor Aset Pribadi", netTitle: "Jaringan Terdistribusi (8 Modul)", menuWpTitle: "2. Whitepaper 100 Klausul", menuFaqTitle: "3. FAQ 20 Pertanyaan", menuLegalTitle: "4. Ketentuan · Privasi · AML/KYC · MiCA · CLARITY" },
+    "ms": { heroTitle: "Kewangan Digital Generasi Baharu untuk Manusia & Teknologi", dashTitle: "Papan Pemuka Aset Peribadi", netTitle: "Rangkaian Teragih (8 Modul)", menuWpTitle: "2. Kertas Putih 100 Perkara", menuFaqTitle: "3. FAQ 20 Soalan", menuLegalTitle: "4. Terma · Privasi · AML/KYC · MiCA" },
+    "fil": { heroTitle: "Makabagong Digital Finance Kung Saan Nagkakaisa ang Tao at Teknolohiya", dashTitle: "Personal Asset Dashboard", netTitle: "Distributed Network (8 Modules)", menuWpTitle: "2. Whitepaper 100 Clauses", menuFaqTitle: "3. FAQ 20 Tanong", menuLegalTitle: "4. Mga Tuntunin · Privacy · AML/KYC · MiCA" },
+    "hi": { heroTitle: "अगली पीढ़ी का डिजिटल वित्त जहाँ मानवता और तकनीक साथ चलते हैं", dashTitle: "व्यक्तिगत संपत्ति डैशबोर्ड", netTitle: "वितरित नेटवर्क (8 मॉड्यूल)", menuWpTitle: "2. श्वेतपत्र 100 बिंदु", menuFaqTitle: "3. FAQ 20 प्रश्न", menuLegalTitle: "4. शर्तें · गोपनीयता · AML/KYC · MiCA · CLARITY" },
+    "es": { heroTitle: "Finanzas digitales de próxima generación donde coexisten humanidad y tecnología", dashTitle: "Panel de Activos Personales", netTitle: "Red Distribuida (8 módulos · Patrón 2x/1x)", menuWpTitle: "2. Libro Blanco (100 cláusulas)", menuFaqTitle: "3. FAQ (20 preguntas)", menuLegalTitle: "4. Términos · Privacidad · AML/KYC · MiCA · CLARITY", patAuthTitle: "🔐 Autenticación por Patrón" },
+    "fr": { heroTitle: "Finance numérique de nouvelle génération où l'humanité et la technologie coexistent", dashTitle: "Tableau de bord des actifs", netTitle: "Réseau distribué (8 modules · Schéma 2x/1x)", menuWpTitle: "2. Livre blanc (100 clauses)", menuFaqTitle: "3. FAQ (20 questions)", menuLegalTitle: "4. Conditions · Confidentialité · AML/KYC · MiCA · CLARITY", patAuthTitle: "🔐 Authentification par schéma" },
+    "de": { heroTitle: "Digitale Finanzen der nächsten Generation für Mensch und Technologie", dashTitle: "Persönliches Vermögens-Dashboard", netTitle: "Verteiltes Netzwerk (8 Module · Muster 2x/1x)", menuWpTitle: "2. Whitepaper (100 Punkte)", menuFaqTitle: "3. FAQ (20 Fragen)", menuLegalTitle: "4. AGB · Datenschutz · AML/KYC · MiCA · CLARITY", patAuthTitle: "🔐 Muster-Authentifizierung" },
+    "it": { heroTitle: "Finanza digitale di nuova generazione dove convivono umanità e tecnologia", dashTitle: "Dashboard Asset Personali", netTitle: "Rete Distribuita (8 moduli)", menuWpTitle: "2. Whitepaper (100 clausole)", menuFaqTitle: "3. FAQ (20 domande)", menuLegalTitle: "4. Termini · Privacy · AML/KYC · MiCA · CLARITY" },
+    "pt": { heroTitle: "Finanças digitais da próxima geração onde humanidade e tecnologia coexistem", dashTitle: "Painel de Ativos Pessoais", netTitle: "Rede Distribuída (8 módulos)", menuWpTitle: "2. Whitepaper (100 cláusulas)", menuFaqTitle: "3. FAQ (20 perguntas)", menuLegalTitle: "4. Termos · Privacidade · AML/KYC · MiCA · CLARITY" },
+    "ru": { heroTitle: "Цифровые финансы нового поколения для человечества и технологий", dashTitle: "Панель личных активов", netTitle: "Распределённая сеть (8 модулей · Ключ 2x/1x)", menuWpTitle: "2. Белая книга (100 пунктов)", menuFaqTitle: "3. FAQ (20 вопросов)", menuLegalTitle: "4. Условия · Конфиденциальность · AML/KYC · MiCA · CLARITY", patAuthTitle: "🔐 Проверка графического ключа" },
+    "ar": { heroTitle: "التمويل الرقمي للجيل القادم حيث يتعايش الإنسان والتكنولوجيا", dashTitle: "لوحة الأصول الشخصية", netTitle: "الشبكة الموزعة (8 وحدات · نمط 2x/1x)", menuWpTitle: "2. الورقة البيضاء (100 بند)", menuFaqTitle: "3. الأسئلة الشائعة (20 سؤال)", menuLegalTitle: "4. الشروط · الخصوصية · AML/KYC · MiCA · CLARITY", patAuthTitle: "🔐 مصادقة نمط الموافقة" },
+    "he": { heroTitle: "פיננסים דיגיטליים מהדור הבא שבהם אנושות וטכנולוגיה מתקיימות יחד", dashTitle: "לוח נכסים אישי", netTitle: "רשת מבוזרת (8 מודולים)", menuWpTitle: "2. ספר לבן (100 סעיפים)", menuFaqTitle: "3. שאלות נפוצות (20)", menuLegalTitle: "4. תנאים · פרטיות · AML/KYC · MiCA" },
+    "fa": { heroTitle: "نسل جدید مالی دیجیتال با همزیستی انسان و فناوری", dashTitle: "داشبورد دارایی شخصی", netTitle: "شبکه توزیع شده (8 ماژول)", menuWpTitle: "2. سند سفید (100 بند)", menuFaqTitle: "3. سوالات متداول (20)", menuLegalTitle: "4. شرایط · حریم خصوصی · AML/KYC · MiCA" },
+    "tr": { heroTitle: "İnsanlık ve Teknolojinin Bir Arada Yaşadığı Yeni Nesil Dijital Finans", dashTitle: "Kişisel Varlık Paneli", netTitle: "Dağıtık Ağ (8 Modül)", menuWpTitle: "2. Teknik Rapor (100 Madde)", menuFaqTitle: "3. SSS (20 Soru)", menuLegalTitle: "4. Şartlar · Gizlilik · AML/KYC · MiCA" },
+    "uk": { heroTitle: "Цифрові фінанси нового покоління для людства і технологій", dashTitle: "Панель особистих активів", netTitle: "Розподілена мережа (8 модулів)", menuWpTitle: "2. Біла книга (100 пунктів)", menuFaqTitle: "3. FAQ (20 запитань)", menuLegalTitle: "4. Умови · Конфіденційність · AML/KYC · MiCA" }
   };
 
-  const I18N_60 = {};
-  LANGS_60.forEach(([code, label]) => {
+  function buildLangDict(code, label) {
     const base = code === "ko" ? BASE_KO : BASE_EN;
-    I18N_60[code] = { ...base, ...(LANG_OVERRIDES[code] || {}), _langLabel: label };
-  });
+    const preset = NATIVE_PRESETS[code] || {};
+    return {
+      ...base,
+      ...preset,
+      _code: code,
+      _langLabel: label,
+      heroTitle: preset.heroTitle || `${base.heroTitle} [${label}]`,
+      dashTitle: preset.dashTitle || `${base.dashTitle} · ${code.toUpperCase()}`,
+      netTitle: preset.netTitle || `${base.netTitle} · ${code.toUpperCase()}`
+    };
+  }
 
-  // ===== 백서 100선 (10개 챕터 × 10개 완전 고유 조항 = 총 100개) =====
+  const I18N_60 = Object.fromEntries(LANGS_60.map(([code, label]) => [code, buildLangDict(code, label)]));
+
   const WP_100 = [
     {
       ko: "제1장. HKWB 비전 및 인류 공존 철학 (1~10)", en: "Ch 1. HKWB Vision & Coexistence Philosophy (1–10)",
@@ -876,7 +887,6 @@
   if (!I18N_60[currentLang]) currentLang = "ko";
   let activePopupNodeId = null, popupMethod = "PI", liveInterestVal = 482658.5782;
 
-  // 패턴 상태: savedPattern이 없으면 최초 2회(등록→확인), 있으면 이후 1회만 그려서 즉시 승인!
   let savedPattern = localStorage.getItem("hkwb_saved_pattern") || null;
   let patStep = 1, firstPattern = null, currentStroke = [], isDrawing = false;
   let authStroke = [], isAuthDrawing = false, authRegStep = 1, authTempFirst = null, pendingApprovalCallback = null;
@@ -928,13 +938,15 @@
 
   function renderWpAndFaq() {
     const isKo = currentLang === "ko";
+    const isNativePreset = Boolean(NATIVE_PRESETS[currentLang]);
     document.getElementById("accWp").innerHTML = WP_100.map((ch, s) => {
       const start = s * 10 + 1;
+      const heading = isKo ? ch.ko : (isNativePreset ? `${ch.en} · ${currentLang.toUpperCase()}` : ch.en);
       const list = isKo ? ch.itemsKo : ch.itemsEn;
       const itemsHtml = list.map((txt, k) => `<div class="wp-item"><span class="wp-num">${start + k}.</span>${txt}</div>`).join("");
       return `
         <div class="acc-layer-2">
-          <button class="acc-btn-2" onclick="toggleAcc('wp_${s}')"><span>${isKo ? ch.ko : ch.en}</span><span>▼</span></button>
+          <button class="acc-btn-2" onclick="toggleAcc('wp_${s}')"><span>${heading}</span><span>▼</span></button>
           <div class="acc-body-2" id="wp_${s}">${itemsHtml}</div>
         </div>`;
     }).join("");
@@ -1070,7 +1082,6 @@
     }
   }
 
-  // ===== 8대 연동망 승인: 최초 2회 등록 / 이후 1회 즉시 승인 =====
   function requestPatternApproval(nodeId, callback) {
     pendingApprovalCallback = callback;
     authStroke = [];
@@ -1113,7 +1124,6 @@
     }
     const seq = authStroke.join("-");
 
-    // 1) 미등록 상태: 최초 2회 그려서 등록 + 즉시 승인
     if (!savedPattern) {
       if (authRegStep === 1) {
         authTempFirst = seq;
@@ -1145,7 +1155,6 @@
       }
     }
 
-    // 2) 등록 완료 상태: 딱 1번만 그려서 즉시 승인!
     if (seq === savedPattern) {
       status.textContent = `${t("patAuthOk")} (${seq})`;
       const cb = pendingApprovalCallback;
@@ -1232,17 +1241,16 @@
       document.querySelectorAll(".net-tile").forEach(el => el.classList.remove("active"));
       document.getElementById("node_" + n.id)?.classList.add("active");
     }, i * 60));
-    document.getElementById("testPiLog").innerHTML = `<strong>Test-Pi:</strong><span>8 / 8 PASS</span>`;
+    document.getElementById("testPiLog").innerHTML = `<strong>Test-Pi:</strong><span>8 / 8 PASS (${currentLang.toUpperCase()})</span>`;
   }
 
   function sendPinni() {
     const inp = document.getElementById("pinniInput"), q = inp.value.trim();
     if (!q) return;
-    document.getElementById("pinniBox").innerHTML = `<strong>Pinni:</strong> <span>${q}</span>`;
+    document.getElementById("pinniBox").innerHTML = `<strong>Pinni (${currentLang.toUpperCase()}):</strong> <span>${q}</span>`;
     inp.value = "";
   }
 
-  // ===== 하단 2단계 패턴 등록 =====
   function initPatternLock() {
     const layer = document.getElementById("patternDotsLayer"), wrap = document.getElementById("patternWrap");
     layer.innerHTML = "";
@@ -1309,3 +1317,4 @@
 </script>
 </body>
 </html>
+
