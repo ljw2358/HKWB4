@@ -170,7 +170,7 @@
 
 <div class="backdrop" id="drawerBackdrop" onclick="toggleDrawer(false)"></div>
 
-<aside class="drawer" id="drawer" aria-label="전체 메뉴">
+<aside class="drawer" id="drawer" aria-label="Menu">
   <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--line-soft);">
     <div>
       <div style="font-size:16px; font-weight:900; color:var(--gold);" data-i18n="menuHeaderTitle">HKWB 양파 아코디언 메뉴</div>
@@ -229,10 +229,10 @@
 <div class="wrap" id="mainWrap">
   <header class="topbar">
     <div class="topbar-left">
-      <button class="hamburger-btn" onclick="toggleDrawer(true)" aria-label="메뉴 열기">☰</button>
+      <button class="hamburger-btn" onclick="toggleDrawer(true)" aria-label="Menu">☰</button>
       <div class="brand-hk">HKWB</div>
     </div>
-    <select class="lang-select" id="langSelect" aria-label="60개국어 선택" onchange="setLanguage(this.value)"></select>
+    <select class="lang-select" id="langSelect" aria-label="60 Languages" onchange="setLanguage(this.value)"></select>
   </header>
 
   <section class="card">
@@ -342,7 +342,7 @@
 <div class="node-popup-backdrop" id="nodePopupBackdrop" onclick="if(event.target===this)closeNodePopup()">
   <div class="node-popup-win" role="dialog" aria-modal="true" aria-labelledby="nodePopupTitle">
     <div class="node-popup-head">
-      <div class="node-popup-title" id="nodePopupTitle">모듈 팝업</div>
+      <div class="node-popup-title" id="nodePopupTitle">Module Popup</div>
       <div style="display:flex; gap:6px;">
         <button type="button" class="btn-chip" onclick="openDetachedPopup()" data-i18n="newWinBtn">↗ 새 팝업창</button>
         <button type="button" class="btn-dark" style="padding:6px 10px;" onclick="closeNodePopup()">✕</button>
@@ -374,7 +374,7 @@
   </div>
 </div>
 
-<nav class="eco-bar" aria-label="생태계 이동">
+<nav class="eco-bar" aria-label="Ecosystem">
   <a href="https://hkwb.world" target="_blank" rel="noopener noreferrer" class="eco-btn hkwb">HKWB</a>
   <a href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener noreferrer" class="eco-btn bank">HK-BANK</a>
   <a href="https://ljw2358.github.io/HK-NEXUS" target="_blank" rel="noopener noreferrer" class="eco-btn nexus">HK-NEXUS</a>
@@ -543,16 +543,11 @@
   function buildLangDict(code, label) {
     const base = code === "ko" ? BASE_KO : BASE_EN;
     const preset = NATIVE_PRESETS[code] || {};
-    const tag = code.toUpperCase();
     return {
       ...base,
       ...preset,
       _code: code,
-      _langLabel: label,
-      pageTitle: preset.pageTitle || `${base.pageTitle} · ${tag}`,
-      heroTitle: preset.heroTitle || `${base.heroTitle} · ${tag}`,
-      dashTitle: preset.dashTitle || `${base.dashTitle} · ${tag}`,
-      netTitle: preset.netTitle || `${base.netTitle} · ${tag}`
+      _langLabel: label
     };
   }
 
@@ -947,10 +942,9 @@
 
   function renderWpAndFaq() {
     const isKo = currentLang === "ko";
-    const isNativePreset = Boolean(NATIVE_PRESETS[currentLang]);
     document.getElementById("accWp").innerHTML = WP_100.map((ch, s) => {
       const start = s * 10 + 1;
-      const heading = isKo ? ch.ko : (isNativePreset ? `${ch.en} · ${currentLang.toUpperCase()}` : ch.en);
+      const heading = isKo ? ch.ko : ch.en;
       const list = isKo ? ch.itemsKo : ch.itemsEn;
       const itemsHtml = list.map((txt, k) => `<div class="wp-item"><span class="wp-num">${start + k}.</span>${txt}</div>`).join("");
       return `
@@ -1241,7 +1235,7 @@
     const cfg = NODES_8_CONFIG[activePopupNodeId];
     const win = window.open("", `hkwb_${activePopupNodeId}`, "width=460,height=520");
     if (!win) return;
-    win.document.write(`<body style="background:#0a1028;color:#fff;font-family:sans-serif;padding:20px"><h3>${cfg.icon} ${nodeTitle(activePopupNodeId)} · ${currentLang.toUpperCase()}</h3><p>${cfg.endpoint}</p></body>`);
+    win.document.write(`<body style="background:#0a1028;color:#fff;font-family:sans-serif;padding:20px"><h3>${cfg.icon} ${nodeTitle(activePopupNodeId)}</h3><p>${cfg.endpoint}</p></body>`);
   }
   function closeNodePopup() { document.getElementById("nodePopupBackdrop").classList.remove("open"); }
 
@@ -1250,13 +1244,13 @@
       document.querySelectorAll(".net-tile").forEach(el => el.classList.remove("active"));
       document.getElementById("node_" + n.id)?.classList.add("active");
     }, i * 60));
-    document.getElementById("testPiLog").innerHTML = `<strong>${t("testPiStatusLbl")}</strong><span>8 / 8 PASS (${currentLang.toUpperCase()})</span>`;
+    document.getElementById("testPiLog").innerHTML = `<strong>${t("testPiStatusLbl")}</strong><span>8 / 8 PASS</span>`;
   }
 
   function sendPinni() {
     const inp = document.getElementById("pinniInput"), q = inp.value.trim();
     if (!q) return;
-    document.getElementById("pinniBox").innerHTML = `<strong>Pinni (${currentLang.toUpperCase()}):</strong> <span>${q}</span>`;
+    document.getElementById("pinniBox").innerHTML = `<strong>Pinni:</strong> <span>${q}</span>`;
     inp.value = "";
   }
 
@@ -1326,3 +1320,4 @@
 </script>
 </body>
 </html>
+
