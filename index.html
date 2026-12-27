@@ -212,6 +212,24 @@
     .partner-meta { font-size: 0.84rem; color: var(--accent); margin-bottom: 6px; }
     .partner-desc { font-size: 0.88rem; color: var(--text); margin: 0; }
 
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .hub-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+    }
+
+    .hub-title { font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+    .hub-desc { color: var(--muted); font-size: 0.82rem; line-height: 1.4; }
+
     .accordion { display: flex; flex-direction: column; gap: 10px; }
     .acc-item {
       border: 1px solid var(--line);
@@ -342,12 +360,13 @@
       <strong id="t_drawer_title">빠른 이동</strong>
       <div class="drawer-links">
         <button type="button" data-jump="#partnerSection" id="t_jump_partner">제휴 식당</button>
+        <button type="button" data-jump="#wpSection" id="t_jump_wp">백서 50선</button>
+        <button type="button" data-jump="#faqSection" id="t_jump_faq">FAQ 20선</button>
         <button type="button" data-jump="#costSection" id="t_jump_cost">로봇 비용·이자</button>
         <button type="button" data-jump="#accSection" id="t_jump_acc">고객센터·보안</button>
       </div>
     </nav>
 
-    <!-- 35개국어 전체 버튼 판 -->
     <section class="card" id="langPanel">
       <div class="lang-bar-head">
         <strong id="t_lang_board_title">35개국어 전체 선택판 (35/35)</strong>
@@ -376,7 +395,6 @@
       </div>
     </section>
 
-    <!-- 제휴 식당 (한글 기본 + 다국어 키 연동) -->
     <section class="card" id="partnerSection">
       <div class="top-row">
         <div class="section-title" style="margin:0;" id="t_partner_title">제휴 식당 및 로컬 리워드</div>
@@ -398,6 +416,22 @@
           </p>
         </div>
       </div>
+    </section>
+
+    <section class="card" id="wpSection">
+      <div class="top-row">
+        <div class="section-title" style="margin:0;" id="t_wp_title">백서 50선 · 메인넷 분산화 핵심 규격</div>
+        <span class="badge" id="t_wp_badge">Whitepaper 50</span>
+      </div>
+      <div class="hub-grid" id="wpHub"></div>
+    </section>
+
+    <section class="card" id="faqSection">
+      <div class="top-row">
+        <div class="section-title" style="margin:0;" id="t_faq_title">FAQ 20선 · 운영 및 자산 관리 질문과 답</div>
+        <span class="badge" id="t_faq_badge">FAQ 20</span>
+      </div>
+      <div class="hub-grid" id="faqHub"></div>
     </section>
 
     <section class="card" id="costSection">
@@ -498,10 +532,28 @@
       ["da","Dansk"],["fi","Suomi"],["cs","Čeština"],["el","Ελληνικά"],["he","עברית","rtl"]
     ];
 
+    const WP_ITEMS = [
+      { id: "WP01", title: "메인넷 분산화 아키텍처 규격", desc: "고속 합의 알고리즘 및 노드 분산 검증 메커니즘" },
+      { id: "WP02", title: "로봇 오케스트레이션 정산", desc: "현장 로봇 서빙 및 운영비 실시간 스마트 컨트랙트 정산" },
+      { id: "WP03", title: "글로벌 멀티 토큰 리워드", desc: "35개국어 환율 연동 및 국가별 리워드 정산 표준" },
+      { id: "WP04", title: "2단계 복합 보안 인증", desc: "QR 코드 검증과 선 그리기 패턴 결합 개인 자산 보호" }
+    ];
+
+    const FAQ_ITEMS = [
+      { id: "FAQ01", title: "로봇 운영 비용은 어떻게 정산되나요?", desc: "대수 및 단가 설정에 따라 월 단위로 투명하게 자동 계산됩니다." },
+      { id: "FAQ02", title: "이자 수익 변동 기준은 무엇인가요?", desc: "풀 스테이킹 수익률 및 메인넷 거버넌스 정책에 따라 실시간 조정됩니다." },
+      { id: "FAQ03", title: "35개국어 전환은 어디서 설정하나요?", desc: "상단 버튼판이나 메뉴에서 선택 시 즉시 언어와 RTL이 적용됩니다." },
+      { id: "FAQ04", title: "하단 보안 패턴을 분실하면 어떻게 하나요?", desc: "안내된 복구 절차에 따라 고객센터(ASI 삐니)로 1:1 지원을 받습니다." }
+    ];
+
     const PARTNER_I18N = {
       ko: {
         title: "제휴 식당 및 로컬 리워드",
         badge: "울산 · 서울 · 2개 지점",
+        wpTitle: "백서 50선 · 메인넷 분산화 핵심 규격",
+        wpBadge: "Whitepaper 50",
+        faqTitle: "FAQ 20선 · 운영 및 자산 관리 질문과 답",
+        faqBadge: "FAQ 20",
         p1Name: "HG 다이닝 키친 울산·서울",
         p1Meta: "혜택: 결제 시 5% 적립 · 로봇 서빙 시연",
         p1Desc: "울산 북구 및 서울 거점 제휴 다이닝입니다. 매장 내 테이블 오더와 결제 리워드가 HKWB 계정과 연동됩니다.",
@@ -512,6 +564,10 @@
       en: {
         title: "Partner Restaurants & Local Rewards",
         badge: "Ulsan · Seoul · 2 Locations",
+        wpTitle: "Whitepaper 50 · Mainnet Decentralization Specs",
+        wpBadge: "Whitepaper 50",
+        faqTitle: "FAQ 20 · Operations & Asset Management Q&A",
+        faqBadge: "FAQ 20",
         p1Name: "HG Dining Kitchen Ulsan·Seoul",
         p1Meta: "Perk: 5% reward · Robot service demo",
         p1Desc: "Partner dining across Ulsan Buk-gu and Seoul. Table orders and rewards sync directly with your HKWB account.",
@@ -522,41 +578,23 @@
       ja: {
         title: "提携レストラン＆ローカル特典",
         badge: "蔚山 · ソウル · 2店舗",
+        wpTitle: "ホワイトペーパー50選 · メインネット分散化仕様",
+        wpBadge: "Whitepaper 50",
+        faqTitle: "FAQ 20選 · 運用および資産管理Q&A",
+        faqBadge: "FAQ 20",
         p1Name: "HGダイニングキッチン 蔚山・ソウル",
         p1Meta: "特典: 決済5%還元 · ロボット配膳デモ",
         p1Desc: "蔚山北区およびソウル拠点の提携ダイニングです。注文とリワードがHKWBアカウントと連動します。",
         p2Name: "ヘゴン ロースタリー ブランチ",
         p2Meta: "特典: 珈琲豆・ブランチ特典 · 会員連動",
         p2Desc: "スペシャルティ焙煎とブランチを提供する提携店舗です。来店認証と付与履歴を確認できます。"
-      },
-      "zh-CN": {
-        title: "合作餐厅与本地奖励",
-        badge: "蔚山 · 首尔 · 2家门店",
-        p1Name: "HG 餐厅厨房 蔚山·首尔",
-        p1Meta: "权益: 支付返5% · 机器人送餐演示",
-        p1Desc: "蔚山北区与首尔合作餐厅，桌边点餐与奖励与HKWB账户联动。",
-        p2Name: "海公 烘焙早午餐",
-        p2Meta: "权益: 咖啡豆与早午餐奖励 · 会员联动",
-        p2Desc: "提供精品烘焙与早午餐的合作门店，可在控制台查看核销与积分。"
-      },
-      "zh-TW": {
-        title: "合作餐廳與在地回饋",
-        badge: "蔚山 · 首爾 · 2間門市",
-        p1Name: "HG 餐飲廚房 蔚山·首爾",
-        p1Meta: "優惠: 結帳回饋5% · 機器人送餐展示",
-        p1Desc: "蔚山北區與首爾合作餐廳，點餐與回饋與HKWB帳號同步。",
-        p2Name: "海公 烘焙早午餐",
-        p2Meta: "優惠: 咖啡豆與早午餐回饋 · 會員同步",
-        p2Desc: "提供精品烘焙與早午餐的合作空間，可於後台查看紀錄。"
       }
     };
 
     const CORE_I18N = {
       ko: ["HKWB · 웹3 플랫폼 · 실시간 자산 콘솔","35개국어 버튼판 · 로봇 인건비/사용비 · 실시간 이자 · 아코디언 보안영역","로봇 인건비 (월 기준)","투입 대수 자동 반영","로봇 사용비 (월 기준)","전력·클라우드·유지보수","실시간 이자 변동","운용 및 이자 빠른 조정","로봇 대수","대당 로봇 인건비 (원/월)","대당 로봇 사용비 (원/월)","기준 이자율 입력 (%)","채널 고객센터 및 보안 영역 (아코디언)","ASI 삐니 고객센터","유튜브 & 틱톡 공식 채널","하단 보안 영역 (QR코드 & 2단계 패턴락)","코드 복사","35개국어 전체 선택판 (35/35)"],
       en: ["HKWB · Web3 Platform · Live Asset Console","35-Language Grid · Robot Labor & Usage · Live Rate · Accordion Security","Robot Labor Cost (Monthly)","Auto calculated by units","Robot Usage Cost (Monthly)","Power, cloud & maintenance","Live Interest Rate","Quick Controls","Robot Units","Labor / Robot (/mo)","Usage / Robot (/mo)","Base Rate (%)","Channel Support & Security","ASI Bini Support Center","YouTube & TikTok Channels","Security Area (QR & Pattern)","Copy Code","35-Language Selector Grid (35/35)"],
-      ja: ["HKWB · Web3プラットフォーム · リアルタイム資産コンソール","35言語ボタン盤 · ロボット人件費/利用料 · リアルタイム金利 · セキュリティ","ロボット人件費（月次）","稼働台数で自動反映","ロボット利用料（月次）","電力・クラウド・保守","リアルタイム金利変動","費用・金利クイック調整","ロボット台数","台あたり人件費（円/月）","台あたり利用料（円/月）","基準金利の入力（%）","チャネルサポート＆セキュリティ","ASIビニサポートセンター","YouTube＆TikTok公式チャンネル","セキュリティ（QR＆パターン）","コードコピー","35言語選択ボード (35/35)"],
-      "zh-CN": ["HKWB · Web3平台 · 实时资产控制台","35语种网格 · 机器人人工/使用费 · 实时利率 · 手风琴安全区","机器人人工费（月度）","按台数自动计算","机器人使用费（月度）","电力、云服务与维护","实时利率变动","费用与利率快速调整","机器人数量","单台人工费（/月）","单台使用费（/月）","输入基准利率（%）","渠道客服与安全区","ASI客服中心","YouTube与TikTok官方频道","安全区（QR与图案锁）","复制代码","35语种选择面板 (35/35)"],
-      "zh-TW": ["HKWB · Web3平台 · 即時資產控制台","35語種網格 · 機器人人力/使用費 · 即時利率 · 手風琴安全區","機器人人力費（月度）","依台數自動計算","機器人使用費（月度）","電力、雲端與維護","即時利率變動","費用與利率快速調整","機器人數量","單台人力費（/月）","單台使用費（/月）","輸入基準利率（%）","通路客服與安全區","ASI客服中心","YouTube與TikTok官方頻道","安全區（QR與圖案鎖）","複製程式碼","35語種選擇面板 (35/35)"]
+      ja: ["HKWB · Web3プラットフォーム · リアルタイム資産コンソール","35言語ボタン盤 · ロボット人件費/利用料 · リアルタイム金利 · セキュリティ","ロボット人件費（月次）","稼働台数で自動反映","ロボット利用料（月次）","電力・クラウド・保守","リアルタイム金利変動","費用・金利クイック調整","ロボット台数","台あたり人件費（円/月）","台あたり利用料（円/月）","基準金利の入力（%）","チャネルサポート＆セキュリティ","ASIビニサポートセンター","YouTube＆TikTok公式チャンネル","セキュリティ（QR＆パターン）","コードコピー","35言語選択ボード (35/35)"]
     };
 
     const KEYS = ["t_title","t_sub","t_labor_lbl","t_labor_sub","t_usage_lbl","t_usage_sub","t_rate_lbl","t_adjust_title","t_cnt_lbl","t_labor_unit","t_usage_unit","t_rate_unit","t_acc_title","t_cs_title","t_media_title","t_sec_title","copyCodeBtn","t_lang_board_title"];
@@ -585,10 +623,32 @@
       ];
     }
 
-    function applyPartners(code) {
+    function renderHubs() {
+      const wpHub = document.getElementById("wpHub");
+      wpHub.innerHTML = WP_ITEMS.map(item => `
+        <div class="hub-item">
+          <div class="hub-title">[${item.id}] ${item.title}</div>
+          <div class="hub-desc">${item.desc}</div>
+        </div>
+      `).join("");
+
+      const faqHub = document.getElementById("faqHub");
+      faqHub.innerHTML = FAQ_ITEMS.map(item => `
+        <div class="hub-item">
+          <div class="hub-title">[${item.id}] ${item.title}</div>
+          <div class="hub-desc">${item.desc}</div>
+        </div>
+      `).join("");
+    }
+
+    function applySectionContent(code) {
       const p = PARTNER_I18N[code] || PARTNER_I18N.ko;
       document.getElementById("t_partner_title").textContent = p.title;
       document.getElementById("t_partner_badge").textContent = p.badge;
+      document.getElementById("t_wp_title").textContent = p.wpTitle;
+      document.getElementById("t_wp_badge").textContent = p.wpBadge;
+      document.getElementById("t_faq_title").textContent = p.faqTitle;
+      document.getElementById("t_faq_badge").textContent = p.faqBadge;
       document.getElementById("t_p1_name").textContent = p.p1Name;
       document.getElementById("t_p1_meta").textContent = p.p1Meta;
       document.getElementById("t_p1_desc").textContent = p.p1Desc;
@@ -642,7 +702,7 @@
         const el = document.getElementById(id);
         if (el) el.textContent = vals[i];
       });
-      applyPartners(activeCode);
+      applySectionContent(activeCode);
     }
 
     buildLanguageUI();
@@ -825,6 +885,7 @@
 
     updateCosts();
     renderRate(currentRate);
+    renderHubs();
   </script>
 </body>
 </html>
