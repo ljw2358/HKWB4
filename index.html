@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0d0b22" />
-  <title>HKWB · hkwb.world</title>
+  <title>HK WEB3 · hkwb.world</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
@@ -54,7 +54,7 @@
       border: 1.5px solid var(--gold); background: #261f4d;
       color: var(--txt); font-size: 22px; cursor: pointer;
     }
-    .brand-logo { font-size: 22px; font-weight: 900; letter-spacing: 0.04em; }
+    .brand-logo { font-size: 20px; font-weight: 900; letter-spacing: 0.03em; }
     select {
       background: #221b46; color: var(--txt);
       border: 1.5px solid var(--line); border-radius: 14px;
@@ -88,7 +88,6 @@
     .stat-label { color: var(--muted); font-size: 14px; }
     .stat-val { font-size: 28px; font-weight: 900; margin: 6px 0; }
     .stat-val.mint { color: var(--mint); }
-    .stat-val.gold { color: var(--gold); }
     .stat-sub { color: var(--muted); font-size: 13px; }
     .action-stack { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
     .action-btn {
@@ -191,7 +190,7 @@
     <header class="card header-bar">
       <div class="header-left">
         <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="메뉴">☰</button>
-        <div class="brand-logo">HKWB</div>
+        <div class="brand-logo">HK WEB3</div>
       </div>
       <select id="langSelect" aria-label="언어 선택"></select>
     </header>
@@ -199,7 +198,7 @@
     <section class="card">
       <h1 id="heroTitle">인류와 기술이 공존하는 차세대 디지털 금융</h1>
       <div class="sub-box">
-        <strong>HKWB</strong>
+        <strong>HK WEB3</strong>
         추천인 코드 (기본값): ljw2358 · 공식 도메인: hkwb.world (ljw2358.github.io/HKWB)
       </div>
     </section>
@@ -293,7 +292,7 @@
       <h2 class="sec-title">하단 보안 영역 · QR 코드 &amp; 2단계 선 긋기 패턴 잠금</h2>
 
       <div class="qr-card">
-        <div style="font-weight:900; font-size:18px;">📱 HKWB QR 코드</div>
+        <div style="font-weight:900; font-size:18px;">📱 HK WEB3 QR 코드</div>
         <div class="qr-meta">hkwb.world · Referral: ljw2358</div>
         <canvas id="qrCanvas" width="176" height="176"></canvas>
         <div class="support-mail">support@hkwb.world</div>
@@ -319,7 +318,7 @@
   <div class="drawer-bg" id="drawerBg" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="drawer">
     <div class="row-between">
-      <strong>HKWB 거버넌스 메뉴</strong>
+      <strong>HK WEB3 거버넌스 메뉴</strong>
       <button class="pill-btn" onclick="toggleDrawer(false)">닫기</button>
     </div>
     <button class="drawer-item" onclick="openDoc('terms')">이용약관</button>
@@ -574,7 +573,7 @@
     function payPi(type) {
       if (window.Pi && typeof window.Pi.createPayment === "function") {
         window.Pi.createPayment(
-          { amount: 0.1, memo: `HKWB ${type} (ljw2358)`, metadata: { ref: "ljw2358" } },
+          { amount: 0.1, memo: `HK WEB3 ${type} (ljw2358)`, metadata: { ref: "ljw2358" } },
           {
             onReadyForServerApproval: id => toast(`승인 대기: ${id}`),
             onReadyForServerCompletion: (id, tx) => toast(`완료: ${tx}`),
