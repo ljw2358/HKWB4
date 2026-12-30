@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK WEB3 — Sovereign Digital Banking & Smart Village Command Console (1000L)</title>
+  <title>HK WEB3 — Sovereign Digital Banking & Smart Village Command Console</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <script>
     window.Pi && window.Pi.init({ version: "2.0", sandbox: false });
@@ -200,6 +200,11 @@
     .doc-h { font-weight: 800; font-size: 13px; color: var(--cyan); }
     .doc-m { font-size: 11.5px; color: var(--gold); margin-top: 2px; }
     .doc-p { font-size: 12.5px; color: #dbe6f5; margin-top: 4px; }
+    .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 820px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-box { background: var(--panel-2); border: 1px solid var(--line-soft); border-radius: 16px; padding: 15px; }
+    .info-box h3 { margin: 0 0 6px; font-size: 15px; color: var(--cyan); }
+    .info-box p { margin: 0; font-size: 13px; color: #cbd5e1; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 14px; }
     th, td { border: 1px solid var(--line-soft); padding: 9px 10px; text-align: left; vertical-align: top; }
     th { background: var(--panel-2); color: var(--gold); }
@@ -235,13 +240,15 @@
       </svg>
       <div style="min-width:0;">
         <div class="brand-name">HK WEB3</div>
-        <div class="brand-sub">hkwb.world · ljw2358.github.io/HKWB · Sovereign Settlement Architecture</div>
+        <div class="brand-sub" id="brandSubText">hkwb.world · ljw2358.github.io/HKWB · Sovereign Settlement Architecture</div>
       </div>
     </div>
     <div class="header-controls">
       <select id="langSelect" aria-label="100개국 로케일 선택"></select>
       <button type="button" id="connectPiBtn" class="btn-gold">Pi 지갑 연결</button>
       <button type="button" id="exportJsonBtn">JSON</button>
+      <button type="button" id="importJsonBtn">복원</button>
+      <input type="file" id="importJsonFile" accept="application/json" style="display:none;" />
       <button type="button" id="exportCsvBtn">CSV</button>
       <button type="button" id="copyHtmlBtn">HTML 복사</button>
       <button type="button" id="openDrawerBtn" aria-label="메뉴">☰ 메뉴</button>
@@ -253,8 +260,8 @@
       <div class="hero-grid">
         <div>
           <div class="eyebrow">✦ HK Group · Sovereign Digital Banking Command</div>
-          <h1 class="hero-title">HK WEB3 글로벌 디지털 뱅킹 &amp; 스마트 빌리지 콘솔</h1>
-          <p class="hero-desc">
+          <h1 class="hero-title" id="heroTitleText">HK WEB3 글로벌 디지털 뱅킹 &amp; 스마트 빌리지 콘솔</h1>
+          <p class="hero-desc" id="heroDescText">
             5초마다 2×5(10슬롯) 시간당 π 기준 관제 화면이 자동 전환됩니다. 100개국 로케일(RTL 자동), 30:30:30 순이익 배분·10% 유보 시뮬레이터, Pi SDK v2.0 멱등성 콜백 진단, 백서 50편(5주제×10), FAQ 20선, EU MiCA·CLARITY·Kraken 매트릭스를 단일 HTML로 통합했습니다.
           </p>
           <div class="pill-row">
@@ -266,7 +273,7 @@
           </div>
         </div>
         <div class="kpi-grid">
-          <div class="kpi-box"><div class="kpi-label">총 자산 기준</div><div class="kpi-val">100.00 π</div></div>
+          <div class="kpi-box"><div class="kpi-label" id="totalAssetLabelText">총 자산 기준</div><div class="kpi-val">100.00 π</div></div>
           <div class="kpi-box"><div class="kpi-label">다음 전환</div><div class="kpi-val"><span id="countdownNum">5</span>초</div></div>
           <div class="kpi-box"><div class="kpi-label">현재 로케일</div><div class="kpi-val" id="currentLangCode">KO (1/100)</div></div>
           <div class="kpi-box">
@@ -373,7 +380,7 @@
         <div>
           <div class="stage-head">
             <div>
-              <h2 class="stage-title">3×3 점 선긋기 보안 인증 (Salt + SHA-256)</h2>
+              <h2 class="stage-title" id="dashHeadingText">3×3 점 선긋기 보안 인증 (Salt + SHA-256)</h2>
               <div class="stage-sub">숫자 없이 점(●)끼리만 연결해 패턴을 등록·검증합니다.</div>
             </div>
             <div class="header-controls">
@@ -442,117 +449,74 @@
       </div>
       <div class="lang-grid" id="langGridMain"></div>
     </section>
+
+    <section class="card">
+      <div class="info-grid">
+        <div class="info-box"><h3 id="whatDepositTitle">입금·정산 안내</h3><p id="whatDepositDesc">멱등성 키 기반 승인·완료 콜백과 다중서명 허브 정산을 검증합니다.</p></div>
+        <div class="info-box"><h3 id="whatPostTitle">공시·거버넌스</h3><p id="whatPostDesc">백서 50편(5주제×10), 융합권 5종, FAQ 20선을 본문과 삼선 메뉴에서 열람합니다.</p></div>
+        <div class="info-box"><h3 id="verifyLedgerTitle">원장·규제 검증</h3><p id="verifyLedgerDesc">AML/KYC, EU MiCA, 미국 CLARITY Act, Kraken 기준 감사 로그를 관리합니다.</p></div>
+      </div>
+    </section>
   </main>
 
   <div class="backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer" aria-label="HK WEB3 메뉴">
-    <div class="drawer-head"><strong>☰ HK WEB3 메뉴</strong><button type="button" id="closeDrawerBtn">닫기 ✕</button></div>
+    <div class="drawer-head"><strong id="menuBtnLabel">☰ HK WEB3 메뉴</strong><button type="button" id="closeDrawerBtn">닫기 ✕</button></div>
     <details open><summary>메인넷 허브 연결망</summary><div class="detail-body"><div id="hubList"></div><div style="display:flex;gap:6px;margin-top:8px;"><input type="text" id="newHubInput" placeholder="허브 이름 입력" style="flex:1;" /><button type="button" class="btn-gold" id="addHubBtn">추가</button></div></div></details>
+    <details open><summary>융합권 5종 요약</summary><div class="detail-body"><p>1. 코어 거버넌스 · 2. 로봇·스마트시티 · 3. 유동성·LP · 4. 기업·KYB · 5. 공익·UBI</p></div></details>
     <details open><summary>공식 채널</summary><div class="detail-body"><div>이메일: <a href="mailto:support@hkwb.world">support@hkwb.world</a></div><div>YouTube: <a href="https://youtube.com/@Hyekong2026" target="_blank" rel="noopener">@Hyekong2026</a></div><div>TikTok: <a href="https://tiktok.com/@Hyekong2026" target="_blank" rel="noopener">@Hyekong2026</a></div></div></details>
   </aside>
 
   <script>
+    const I18N_25 = {
+      ko: { name: "한국어", menuBtn: "☰ HK WEB3 메뉴", brandSub: "hkwb.world · ljw2358.github.io/HKWB · Sovereign Settlement Architecture", walletDisconnected: "지갑: 미연결", connectPi: "Pi 지갑 연결", heroTitle: "HK WEB3 글로벌 디지털 뱅킹 & 스마트 빌리지 콘솔", heroDesc: "5초마다 2×5(10슬롯) 시간당 π 기준 관제 화면이 자동 전환됩니다.", whatDeposit: "입금·정산 안내", whatPost: "공시·거버넌스", verifyLedger: "원장·규제 검증", dashHeading: "3×3 점 선긋기 보안 인증 (Salt + SHA-256)", totalAssetLabel: "총 자산 기준" },
+      en: { name: "English", menuBtn: "☰ HK WEB3 Menu", brandSub: "hkwb.world · ljw2358.github.io/HKWB · Sovereign Settlement Architecture", walletDisconnected: "Wallet: Disconnected", connectPi: "Connect Pi Wallet", heroTitle: "HK WEB3 Global Digital Banking & Smart Village Console", heroDesc: "Body switches every 5s across 2×5 (10-slot) hourly π allocations.", whatDeposit: "Deposit & Settlement", whatPost: "Disclosures & Governance", verifyLedger: "Ledger & Compliance", dashHeading: "3×3 Dot Pattern Security (Salt + SHA-256)", totalAssetLabel: "Total Asset Base" },
+      ja: { name: "日本語", menuBtn: "☰ HK WEB3 メニュー", brandSub: "hkwb.world · ljw2358.github.io/HKWB · Sovereign Settlement Architecture", walletDisconnected: "ウォレット: 未接続", connectPi: "Piウォレット接続", heroTitle: "HK WEB3 グローバル・デジタルバンキング＆スマートビレッジ", heroDesc: "5秒ごとに2×5（10枠）の時間あたりπ配分へ切り替わります。", whatDeposit: "入金・決済案内", whatPost: "開示・ガバナンス", verifyLedger: "台帳・規制検証", dashHeading: "3×3 ドットパターン認証 (Salt + SHA-256)", totalAssetLabel: "総資産基準" },
+      "zh-CN": { name: "简体中文", heroTitle: "HK WEB3 全球数字银行与智慧村控制台", connectPi: "连接 Pi 钱包", totalAssetLabel: "总资产基准" },
+      "zh-TW": { name: "繁體中文", heroTitle: "HK WEB3 全球數位銀行與智慧村控制台", connectPi: "連接 Pi 錢包", totalAssetLabel: "總資產基準" },
+      es: { name: "Español", heroTitle: "Consola Bancaria Digital y Smart Village HK WEB3", connectPi: "Conectar Pi", totalAssetLabel: "Base de Activos" },
+      fr: { name: "Français", heroTitle: "Console Bancaire Numérique HK WEB3", connectPi: "Connecter Pi", totalAssetLabel: "Base d'Actifs" },
+      de: { name: "Deutsch", heroTitle: "HK WEB3 Digital-Banking-Konsole", connectPi: "Pi verbinden", totalAssetLabel: "Gesamtvermögen" },
+      vi: { name: "Tiếng Việt", heroTitle: "Bảng điều khiển Ngân hàng số HK WEB3", connectPi: "Kết nối Pi", totalAssetLabel: "Tổng tài sản" },
+      tl: { name: "Tagalog", heroTitle: "HK WEB3 Digital Banking Console", connectPi: "Ikonekta ang Pi", totalAssetLabel: "Kabuuang Asset" },
+      id: { name: "Bahasa Indonesia", heroTitle: "Konsol Perbankan Digital HK WEB3", connectPi: "Hubungkan Pi", totalAssetLabel: "Basis Aset" },
+      th: { name: "ไทย", heroTitle: "คอนโซลธนาคารดิจิทัล HK WEB3", connectPi: "เชื่อมต่อ Pi", totalAssetLabel: "สินทรัพย์รวม" },
+      ms: { name: "Bahasa Melayu", heroTitle: "Konsol Perbankan Digital HK WEB3", connectPi: "Sambung Pi", totalAssetLabel: "Asas Aset" },
+      hi: { name: "हिन्दी", heroTitle: "HK WEB3 डिजिटल बैंकिंग कंसोल", connectPi: "Pi जोड़ें", totalAssetLabel: "कुल परिसंपत्ति" },
+      ar: { name: "العربية", heroTitle: "وحدة مصرفية رقمية HK WEB3", connectPi: "ربط Pi", totalAssetLabel: "إجمالي الأصول" },
+      pt: { name: "Português", heroTitle: "Console Bancário Digital HK WEB3", connectPi: "Conectar Pi", totalAssetLabel: "Base de Ativos" },
+      ru: { name: "Русский", heroTitle: "Консоль цифрового банкинга HK WEB3", connectPi: "Подключить Pi", totalAssetLabel: "База активов" },
+      it: { name: "Italiano", heroTitle: "Console Digital Banking HK WEB3", connectPi: "Collega Pi", totalAssetLabel: "Totale Asset" },
+      nl: { name: "Nederlands", heroTitle: "HK WEB3 Digitaal Bankieren", connectPi: "Koppel Pi", totalAssetLabel: "Totaal Vermogen" },
+      tr: { name: "Türkçe", heroTitle: "HK WEB3 Dijital Bankacılık", connectPi: "Pi Bağla", totalAssetLabel: "Toplam Varlık" },
+      pl: { name: "Polski", heroTitle: "Konsola Bankowości HK WEB3", connectPi: "Połącz Pi", totalAssetLabel: "Suma Aktywów" },
+      sv: { name: "Svenska", heroTitle: "HK WEB3 Digital Bankkonsol", connectPi: "Anslut Pi", totalAssetLabel: "Totala Tillgångar" },
+      uk: { name: "Українська", heroTitle: "Консоль цифрового банкінгу HK WEB3", connectPi: "Підключити Pi", totalAssetLabel: "База активів" },
+      bn: { name: "বাংলা", heroTitle: "HK WEB3 ডিজিটাল ব্যাংকিং কনসোল", connectPi: "Pi যুক্ত করুন", totalAssetLabel: "মোট সম্পদ" },
+      sw: { name: "Kiswahili", heroTitle: "Dashibodi ya Kibenki HK WEB3", connectPi: "Unganisha Pi", totalAssetLabel: "Jumla ya Mali" }
+    };
+
     const LOCALES_100 = [
-      ["ko", "한국어"],
-      ["en", "English"],
-      ["ja", "日本語"],
-      ["zh-CN", "简体中文"],
-      ["zh-TW", "繁體中文"],
-      ["es", "Español"],
-      ["fr", "Français"],
-      ["de", "Deutsch"],
-      ["it", "Italiano"],
-      ["pt", "Português"],
-      ["ru", "Русский"],
-      ["ar", "العربية"],
-      ["hi", "हिन्दी"],
-      ["vi", "Tiếng Việt"],
-      ["th", "ไทย"],
-      ["id", "Bahasa Indonesia"],
-      ["ms", "Bahasa Melayu"],
-      ["tr", "Türkçe"],
-      ["nl", "Nederlands"],
-      ["pl", "Polski"],
-      ["sv", "Svenska"],
-      ["no", "Norsk"],
-      ["da", "Dansk"],
-      ["fi", "Suomi"],
-      ["cs", "Čeština"],
-      ["el", "Ελληνικά"],
-      ["he", "עברית"],
-      ["hu", "Magyar"],
-      ["ro", "Română"],
-      ["uk", "Українська"],
-      ["bn", "বাংলা"],
-      ["pa", "ਪੰਜਾਬੀ"],
-      ["ta", "தமிழ்"],
-      ["te", "తెలుగు"],
-      ["mr", "मराठी"],
-      ["ur", "اردو"],
-      ["fa", "فارسی"],
-      ["sw", "Kiswahili"],
-      ["am", "አማርኛ"],
-      ["tl", "Tagalog"],
-      ["km", "ខ្មែរ"],
-      ["lo", "ລາວ"],
-      ["my", "မြန်မာ"],
-      ["ne", "नेपाली"],
-      ["si", "සිංහල"],
-      ["ka", "ქართული"],
-      ["az", "Azərbaycan"],
-      ["kk", "Қазақша"],
-      ["uz", "Oʻzbekcha"],
-      ["bg", "Български"],
-      ["hr", "Hrvatski"],
-      ["sr", "Srpski"],
-      ["sk", "Slovenčina"],
-      ["sl", "Slovenščina"],
-      ["et", "Eesti"],
-      ["lv", "Latviešu"],
-      ["lt", "Lietuvių"],
-      ["mt", "Malti"],
-      ["is", "Íslenska"],
-      ["ga", "Gaeilge"],
-      ["af", "Afrikaans"],
-      ["sq", "Shqip"],
-      ["hy", "Հայերեն"],
-      ["eu", "Euskara"],
-      ["be", "Беларуская"],
-      ["bs", "Bosanski"],
-      ["ca", "Català"],
-      ["cy", "Cymraeg"],
-      ["eo", "Esperanto"],
-      ["gl", "Galego"],
-      ["gu", "ગુજરાતી"],
-      ["ha", "Hausa"],
-      ["ig", "Igbo"],
-      ["yo", "Yorùbá"],
-      ["zu", "isiZulu"],
-      ["xh", "isiXhosa"],
-      ["kn", "ಕನ್ನಡ"],
-      ["ml", "മലയാളം"],
-      ["or", "ଓଡ଼ିଆ"],
-      ["as", "অসমীয়া"],
-      ["ky", "Кыргызча"],
-      ["tg", "Тоҷикӣ"],
-      ["tk", "Türkmençe"],
-      ["mn", "Монгол"],
-      ["ps", "پښتو"],
-      ["ku", "Kurdî"],
-      ["sd", "سنڌي"],
-      ["ug", "ئۇيغۇرچە"],
-      ["bo", "བོད་སྐད"],
-      ["dz", "རྫོང་ཁ"],
-      ["ti", "ትግርኛ"],
-      ["rw", "Kinyarwanda"],
-      ["so", "Soomaali"],
-      ["mg", "Malagasy"],
-      ["sn", "chiShona"],
-      ["ny", "Chichewa"],
-      ["mt-MT", "Malti (MT)"],
-      ["lb", "Lëtzebuergesch"],
-      ["fo", "Føroyskt"],
-      ["gd", "Gàidhlig"]
+      ["ko", "한국어"], ["en", "English"], ["ja", "日本語"], ["zh-CN", "简体中文"], ["zh-TW", "繁體中文"],
+      ["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["it", "Italiano"], ["pt", "Português"],
+      ["ru", "Русский"], ["ar", "العربية"], ["hi", "हिन्दी"], ["vi", "Tiếng Việt"], ["th", "ไทย"],
+      ["id", "Bahasa Indonesia"], ["ms", "Bahasa Melayu"], ["tr", "Türkçe"], ["nl", "Nederlands"], ["pl", "Polski"],
+      ["sv", "Svenska"], ["no", "Norsk"], ["da", "Dansk"], ["fi", "Suomi"], ["cs", "Čeština"],
+      ["el", "Ελληνικά"], ["he", "עברית"], ["hu", "Magyar"], ["ro", "Română"], ["uk", "Українська"],
+      ["bn", "বাংলা"], ["pa", "ਪੰਜਾਬੀ"], ["ta", "தமிழ்"], ["te", "తెలుగు"], ["mr", "मराठी"],
+      ["ur", "اردو"], ["fa", "فارسی"], ["sw", "Kiswahili"], ["am", "አማርኛ"], ["tl", "Tagalog"],
+      ["km", "ខ្មែរ"], ["lo", "ລາວ"], ["my", "မြန်မာ"], ["ne", "नेपाली"], ["si", "සිංහල"],
+      ["ka", "ქართული"], ["az", "Azərbaycan"], ["kk", "Қазақша"], ["uz", "Oʻzbekcha"], ["bg", "Български"],
+      ["hr", "Hrvatski"], ["sr", "Srpski"], ["sk", "Slovenčina"], ["sl", "Slovenščina"], ["et", "Eesti"],
+      ["lv", "Latviešu"], ["lt", "Lietuvių"], ["mt", "Malti"], ["is", "Íslenska"], ["ga", "Gaeilge"],
+      ["af", "Afrikaans"], ["sq", "Shqip"], ["hy", "Հայերեն"], ["eu", "Euskara"], ["be", "Беларуская"],
+      ["bs", "Bosanski"], ["ca", "Català"], ["cy", "Cymraeg"], ["eo", "Esperanto"], ["gl", "Galego"],
+      ["gu", "ગુજરાતી"], ["ha", "Hausa"], ["ig", "Igbo"], ["yo", "Yorùbá"], ["zu", "isiZulu"],
+      ["xh", "isiXhosa"], ["kn", "ಕನ್ನಡ"], ["ml", "മലയാളം"], ["or", "ଓଡ଼ିଆ"], ["as", "অসমীয়া"],
+      ["ky", "Кыргызча"], ["tg", "Тоҷикӣ"], ["tk", "Türkmençe"], ["mn", "Монгол"], ["ps", "پښتو"],
+      ["ku", "Kurdî"], ["sd", "سنڌي"], ["ug", "ئۇيغۇرچە"], ["bo", "བོད་སྐད"], ["dz", "རྫོང་ཁ"],
+      ["ti", "ትግርኛ"], ["rw", "Kinyarwanda"], ["so", "Soomaali"], ["mg", "Malagasy"], ["sn", "chiShona"],
+      ["ny", "Chichewa"], ["mt-MT", "Malti (MT)"], ["lb", "Lëtzebuergesch"], ["fo", "Føroyskt"], ["gd", "Gàidhlig"]
     ];
     const RTL = new Set(["ar", "he", "fa", "ur", "ps", "sd", "ug"]);
     let currentLang = "ko";
@@ -578,10 +542,23 @@
     function applyLanguage(c) {
       currentLang = c;
       langSelect.value = c;
+      const base = I18N_25.ko;
+      const cur = I18N_25[c] || I18N_25[c.split("-")[0]] || base;
       const idx = LOCALES_100.findIndex(([x]) => x === c);
       document.documentElement.lang = c;
       document.documentElement.dir = RTL.has(c.split("-")[0]) ? "rtl" : "ltr";
-      document.getElementById("currentLangCode").textContent = `${c.toUpperCase()} (${idx + 1}/100)`;
+      menuBtnLabel.textContent = cur.menuBtn || base.menuBtn;
+      brandSubText.textContent = cur.brandSub || base.brandSub;
+      connectPiBtn.textContent = cur.connectPi || base.connectPi;
+      heroTitleText.textContent = cur.heroTitle || base.heroTitle;
+      if (cur.heroDesc) heroDescText.textContent = cur.heroDesc;
+      whatDepositTitle.textContent = cur.whatDeposit || base.whatDeposit;
+      whatPostTitle.textContent = cur.whatPost || base.whatPost;
+      verifyLedgerTitle.textContent = cur.verifyLedger || base.verifyLedger;
+      dashHeadingText.textContent = cur.dashHeading || base.dashHeading;
+      totalAssetLabelText.textContent = cur.totalAssetLabel || base.totalAssetLabel;
+      if (!window.__piConnected) walletStatusPill.textContent = cur.walletDisconnected || base.walletDisconnected;
+      currentLangCode.textContent = `${c.toUpperCase()} (${idx + 1}/100)`;
       renderLangGrid();
     }
     langSelect.onchange = () => applyLanguage(langSelect.value);
@@ -591,7 +568,7 @@
       if (b) applyLanguage(b.dataset.c);
     };
 
-    const DIAG_KEY = "hkwb_diag_log_1000l";
+    const DIAG_KEY = "hkwb_diag_log_full";
     const pushDiag = m => {
       const l = JSON.parse(localStorage.getItem(DIAG_KEY) || "[]");
       l.unshift(`[${new Date().toISOString()}] ${m}`);
@@ -600,9 +577,9 @@
     };
     const renderDiag = () => {
       const l = JSON.parse(localStorage.getItem(DIAG_KEY) || "[]");
-      document.getElementById("piDiagLog").textContent = l.length ? l.join("\n") : "대기 중";
+      piDiagLog.textContent = l.length ? l.join("\n") : "대기 중";
     };
-    document.getElementById("piClearLogBtn").onclick = () => { localStorage.removeItem(DIAG_KEY); renderDiag(); };
+    piClearLogBtn.onclick = () => { localStorage.removeItem(DIAG_KEY); renderDiag(); };
 
     const fmt = n => Number(n || 0).toLocaleString("ko-KR");
     function calcProfit() {
@@ -619,11 +596,14 @@
     saveOwnerIdBtn.onclick = () => {
       const v = ownerIdInput.value.trim() || "ljw2358";
       window.__hkOwnerId = v;
+      localStorage.setItem("hkwb_owner_id", v);
       activeRefPill.textContent = `귀속 ID: ${v}`;
       ownerIdStatus.textContent = `현재 적용됨: ${v}`;
       qrCaption.textContent = `hkwb.world · ref=${v}`;
       pushDiag(`OWNER_ID=${v}`);
     };
+    const savedOwner = localStorage.getItem("hkwb_owner_id");
+    if (savedOwner) { window.__hkOwnerId = savedOwner; ownerIdInput.value = savedOwner; activeRefPill.textContent = `귀속 ID: ${savedOwner}`; ownerIdStatus.textContent = `현재 적용됨: ${savedOwner}`; qrCaption.textContent = `hkwb.world · ref=${savedOwner}`; }
 
     const HK_PI_CONFIG = { apiBase: "https://hkwb.world", scopes: ["username", "payments"] };
     connectPiBtn.onclick = async () => {
@@ -634,7 +614,7 @@
           p => fetch(`${HK_PI_CONFIG.apiBase}/api/pi/incomplete`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ payment: p })
+            body: JSON.stringify({ payment: p, ownerId: window.__hkOwnerId || "ljw2358" })
           })
         );
         window.__piConnected = true;
@@ -754,6 +734,13 @@
     syncHashView(); if (savedHash) patternModeBtn.textContent = "모드: 검증(1단계)";
 
     const WP_TOPICS = ["1. 코어·합의", "2. 10대 로봇 제어", "3. 융합권·UBI", "4. 보안·점잇기", "5. AML·MiCA·CLARITY·Kraken"];
+    const WP_SEEDS = [
+      "분산 원장 파이널리티", "멱등성 결제 콜백", "다중서명 정산 허브", "오라클 교차 검증", "슬리피지 보호 풀", "리전 페일오버", "원장 스냅샷 대사", "노드 쿼럼 감독", "트래블룰 메시지", "브리지 준비금",
+      "물류 로봇 관제", "의료 배송 큐", "건설 측량 제어", "에너지 점검 루틴", "농업 스마트팜", "해양 순찰 노드", "재난 탐사 릴레이", "보안 센서 감시", "제조 라인 검수", "도시 인프라 유지",
+      "코어 거버넌스 융합권", "로봇 융합권 할당", "LP 수수료 분배", "KYB 기업 한도", "글로벌 UBI 풀", "세이브더칠드런 연계", "유니세프 트랙", "국경없는의사회 연계", "UNHCR 정산", "30:30:30 배분 검증",
+      "솔트 SHA-256 점잇기", "HSM 키 로테이션", "콜드/핫 분리", "라이브니스 검증", "이상행위 격리", "출금 화이트리스트", "세션 바인딩", "감사 추적 해시", "재해복구 훈련", "제로트러스트 정책",
+      "24h AML 모니터링", "광학 신분증 OCR", "EDD 자금출처", "EU MiCA ART/EMT", "CASP 인가 정렬", "CLARITY 수탁 분리", "Kraken PoR 대조", "제재 리스트 필터", "STR 보고 파이프라인", "연차 규제 어테스테이션"
+    ];
     const WHITEPAPERS = Array.from({ length: 50 }, (_, i) => {
       const tIdx = Math.floor(i / 10);
       return {
@@ -763,8 +750,8 @@
         ctrl: `CTL-${300 + i}`,
         kpi: `Mismatch < 0.01% · RPO ${i % 3 === 0 ? "0s" : "5m"}`,
         owner: ["Village Ops", "Treasury Lead", "Security Architect", "Compliance Officer"][i % 4],
-        title: `${WP_TOPICS[tIdx]} 명세 ${i + 1}`,
-        summary: `위협 모델, 통제 지표, 승인 권한 및 감사 증빙 보존 기준을 정의한 HK WEB3 백서 ${i + 1}편입니다.`
+        title: WP_SEEDS[i],
+        summary: `${WP_SEEDS[i]}에 대한 위협 모델, 통제 지표, 승인 권한 및 감사 증빙 보존 기준을 정의한 HK WEB3 백서 ${i + 1}편입니다.`
       };
     });
     function renderWp() {
@@ -776,10 +763,28 @@
     wpSearchInput.oninput = renderWp;
     wpTopicFilter.onchange = renderWp;
 
-    const FAQS = Array.from({ length: 20 }, (_, i) => [
-      `HK WEB3 운영·빌리지·규제 질문 ${i + 1}`,
-      `귀속 ID(ljw2358), 30:30:30 배분, Pi 콜백 멱등성 및 EU MiCA·CLARITY·Kraken 감사 기준 ${i + 1}번 안내입니다.`
-    ]);
+    const FAQS = [
+      ["귀속 ID(ljw2358)는 어디에 반영되나요?", "온보딩·추천 집계, Pi 콜백 메타데이터, QR 캡션 및 솔트 해시 컨텍스트에 동기화됩니다."],
+      ["30:30:30 배분과 10% 유보는 어떻게 계산되나요?", "순이익 기준 글로벌 UBI 30%, HK홀딩스 30%, 운영자본 30%로 나누고 10%는 감사·비상 유보 버퍼로 분리합니다."],
+      ["2×5 화면은 왜 5초마다 바뀌나요?", "10대 스마트 로봇 제어 센터와 정산·커스터디·리전 슬롯을 한 화면에 과밀하지 않게 순환 표시하기 위함입니다."],
+      ["파이 채굴 기능이 없는 이유는 무엇인가요?", "본 콘솔은 정산·거버넌스·제어 관제에 집중하며 채굴 시뮬레이션 기능을 제거했습니다."],
+      ["3×3 점잇기에 숫자가 없는 이유는?", "시각적 엿보기(Shoulder Surfing)를 줄이고 점 연결 순서만 등록·검증하기 위함입니다."],
+      ["SHA-256에 솔트를 넣는 이유는?", "동일 점 연결 패턴이라도 귀속 ID 솔트가 결합되어 레인보우/사전 대조를 어렵게 합니다."],
+      ["Pi SDK v2.0 콜백 멱등성이 왜 중요하나요?", "네트워크 재시도 시 approve/complete가 중복 반영되지 않도록 멱등성 키로 대사합니다."],
+      ["4대 국제 구호단체는 어떻게 연계되나요?", "세이브더칠드런, 유니세프, 국경없는의사회, 유엔난민기구 공익 트랙과 정산 로그를 구분합니다."],
+      ["EU MiCA 기준에서 핵심은 무엇인가요?", "ART/EMT 공시, 준비자산 분리 보관, 이해상충 방지 및 상환 권리 정렬입니다."],
+      ["미국 CLARITY Act 관점의 통제는?", "네트워크 기능·수탁 분리·고객 자산 혼용 금지 및 감사 가능한 원장 대조입니다."],
+      ["Kraken 기준 리스크 관리는 무엇을 참고하나요?", "Proof of Reserves 관점의 감사 추적, 다중서명 격리, 출금 화이트리스트 및 24/7 에스컬레이션입니다."],
+      ["100개국 로케일은 RTL 언어도 지원하나요?", "아랍어·히브리어·페르시아어·우르두어 등 선택 시 document.documentElement.dir이 rtl로 자동 전환됩니다."],
+      ["메인넷 허브 목록은 수정할 수 있나요?", "우측 삼선 메뉴에서 허브를 추가·삭제할 수 있으며 localStorage에 저장됩니다."],
+      ["백서 50편은 CSV로 내보낼 수 있나요?", "상단 CSV 버튼으로 UTF-8 BOM이 포함된 백서 50편 목록을 다운로드합니다."],
+      ["JSON 복원 기능은 무엇을 복원하나요?", "내보낸 상태 파일의 귀속 ID, 언어 코드, 허브 목록을 불러와 즉시 반영합니다."],
+      ["HTML 복사는 무엇을 복사하나요?", "현재 DOM 상태가 반영된 단일 index.html 소스를 클립보드에 복사합니다."],
+      ["오프라인/테스트 환경에서도 동작하나요?", "Pi SDK 미로드 시에도 2×5 전환, 계산기, 점잇기, 검색, 내보내기가 동작합니다."],
+      ["진단 로그는 어디에 보관되나요?", "브라우저 localStorage에 최대 150건까지 영속 저장되며 언제든 초기화할 수 있습니다."],
+      ["개인정보 처리방침의 최소수집 원칙은?", "정산·보안 목적에 필요한 최소 식별자만 다루며 문의는 support@hkwb.world로 접수합니다."],
+      ["실제 메인넷 배포 전 체크리스트는?", "HTTPS 인증서, 서버측 Pi API 서명 검증, 출금 한도 및 다중서명 키 보관 절차를 최종 점검하세요."]
+    ];
     function renderFaq() {
       const q = (faqSearchInput.value || "").trim().toLowerCase();
       const rows = FAQS.filter(([a, b]) => !q || `${a} ${b}`.toLowerCase().includes(q));
@@ -802,12 +807,14 @@
     closeDrawerBtn.onclick = closeDrawer;
     backdrop.onclick = closeDrawer;
 
-    let hubs = ["Pi Mainnet Hub", "HKWB Settlement Hub", "MiCA Compliance Relay", "CLARITY Audit Hub", "Kraken Reserve Hub"];
+    const HUB_KEY = "hkwb_hubs_v1";
+    let hubs = JSON.parse(localStorage.getItem(HUB_KEY) || "null") || ["Pi Mainnet Hub", "HKWB Settlement Hub", "MiCA Compliance Relay", "CLARITY Audit Hub", "Kraken Reserve Hub"];
     function renderHubs() {
+      localStorage.setItem(HUB_KEY, JSON.stringify(hubs));
       hubList.innerHTML = hubs.map((h, i) => `<div class="hub-item"><span>${i + 1}. ${h}</span><button type="button" data-del="${i}">삭제</button></div>`).join("");
       hubList.querySelectorAll("button[data-del]").forEach(b => { b.onclick = () => { hubs.splice(Number(b.dataset.del), 1); renderHubs(); }; });
     }
-    addHubBtn.onclick = () => { const v = newHubInput.value.trim(); if (!v) return; hubs.push(v); newHubInput.value = ""; renderHubs(); };
+    addHubBtn.onclick = () => { const v = newHubInput.value.trim(); if (!v) return; hubs.push(v); newHubInput.value = ""; renderHubs(); pushDiag(`HUB_ADD ${v}`); };
     renderHubs();
 
     function dl(name, content, mime) {
@@ -817,7 +824,20 @@
       a.href = u; a.download = name; a.click();
       URL.revokeObjectURL(u);
     }
-    exportJsonBtn.onclick = () => dl("hk-web3-state.json", JSON.stringify({ domain: "hkwb.world", lang: currentLang, locales: LOCALES_100.length, ownerId: window.__hkOwnerId || "ljw2358", whitepapers: WHITEPAPERS.length, faqs: FAQS.length }, null, 2), "application/json");
+    exportJsonBtn.onclick = () => dl("hk-web3-state.json", JSON.stringify({ domain: "hkwb.world", lang: currentLang, locales: LOCALES_100.length, ownerId: window.__hkOwnerId || "ljw2358", hubs, whitepapers: WHITEPAPERS.length, faqs: FAQS.length }, null, 2), "application/json");
+    importJsonBtn.onclick = () => importJsonFile.click();
+    importJsonFile.onchange = async () => {
+      const f = importJsonFile.files?.[0];
+      if (!f) return;
+      try {
+        const data = JSON.parse(await f.text());
+        if (data.ownerId) { ownerIdInput.value = data.ownerId; saveOwnerIdBtn.click(); }
+        if (Array.isArray(data.hubs) && data.hubs.length) { hubs = data.hubs; renderHubs(); }
+        if (data.lang) applyLanguage(data.lang);
+        pushDiag("IMPORT_JSON ok");
+      } catch (_) { pushDiag("IMPORT_JSON fail"); }
+      importJsonFile.value = "";
+    };
     exportCsvBtn.onclick = () => dl("hk-web3-whitepapers-50.csv", "\uFEFF" + ["code,topic,control,owner,kpi,title,summary", ...WHITEPAPERS.map(w => [w.code, w.topicName, w.ctrl, w.owner, w.kpi, w.title, w.summary].map(x => `"${String(x).replaceAll('"', '""')}"`).join(","))].join("\n"), "text/csv;charset=utf-8");
     copyHtmlBtn.onclick = async () => { try { await navigator.clipboard.writeText(document.documentElement.outerHTML); pushDiag("COPY_HTML ok"); } catch (_) { pushDiag("COPY_HTML fail"); } };
 
@@ -828,4 +848,3 @@
   </script>
 </body>
 </html>
-
