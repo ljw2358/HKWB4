@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HK-WEB3 | HKWB 디지털 뱅크 콘솔</title>
+  <title>HK-WEB3 | HKWB 스마트 빌리지 디지털 뱅크 콘솔</title>
   <style>
     :root {
       --bg-dark: #0a0910;
@@ -30,7 +30,7 @@
       background-color: var(--bg-dark);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
-      line-height: 1.5;
+      line-height: 1.6;
       padding-bottom: 80px;
     }
 
@@ -44,7 +44,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(10, 9, 16, 0.92);
+      background: rgba(10, 9, 16, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-color);
       padding: 14px 20px;
@@ -67,8 +67,8 @@
     }
 
     .brand-logo {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       background: linear-gradient(135deg, var(--gold), var(--purple));
       display: flex;
@@ -83,7 +83,7 @@
       font-size: 18px;
       font-weight: 800;
       color: var(--gold-light);
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
 
     .brand-sub {
@@ -95,6 +95,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     select.lang-select {
@@ -110,12 +111,12 @@
 
     .status-badge {
       font-size: 12px;
-      padding: 6px 10px;
+      padding: 6px 12px;
       border-radius: 20px;
       background: rgba(16, 185, 129, 0.15);
       color: var(--green);
       border: 1px solid rgba(16, 185, 129, 0.4);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     /* 메인 컨테이너 */
@@ -132,7 +133,7 @@
       font-size: 18px;
       font-weight: 700;
       color: var(--gold-light);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -145,7 +146,7 @@
       padding: 20px;
     }
 
-    /* 실시간 자산 및 로봇 운영 / 주민 용돈 그리드 */
+    /* 실시간 자산 · 로봇 운영 · 주민 용돈 그리드 */
     .live-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -177,18 +178,19 @@
       margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
 
     .live-dot {
       color: var(--green);
-      font-weight: 700;
+      font-weight: 800;
       font-size: 11px;
       animation: pulse 1.2s infinite;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.4; }
+      50% { opacity: 0.35; }
     }
 
     .live-value {
@@ -206,7 +208,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* 수익 배분 (30:30:30) */
+    /* 순이익 배분 바 (30:30:30:10) */
     .split-bar {
       display: flex;
       height: 12px;
@@ -240,7 +242,7 @@
       border-radius: 10px;
       padding: 14px;
       min-height: 110px;
-      max-height: 220px;
+      max-height: 240px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -249,8 +251,8 @@
     }
 
     .msg {
-      padding: 8px 12px;
-      border-radius: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
       max-width: 85%;
     }
 
@@ -291,7 +293,7 @@
       color: #0a0910;
       border: none;
       border-radius: 10px;
-      padding: 12px 20px;
+      padding: 12px 22px;
       font-weight: 800;
       font-size: 14px;
       cursor: pointer;
@@ -301,7 +303,17 @@
       opacity: 0.92;
     }
 
-    /* 유튜브 & 틱톡 50:50 좌우 배치 */
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    /* 유튜브 / 틱톡 50:50 좌우 배치 */
     .media-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -318,7 +330,7 @@
       font-weight: 800;
       font-size: 16px;
       border: 1px solid var(--border-color);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease;
     }
 
     .media-btn:hover {
@@ -344,7 +356,7 @@
       margin-top: 4px;
     }
 
-    /* 아코디언 UI (QR, 패턴 잠금, 백서, FAQ, 규제) */
+    /* 양파형 아코디언 공통 스타일 */
     .accordion-wrapper {
       display: flex;
       flex-direction: column;
@@ -360,7 +372,7 @@
 
     .accordion-header {
       width: 100%;
-      padding: 14px 16px;
+      padding: 15px 16px;
       background: #171424;
       border: none;
       color: var(--text-main);
@@ -389,20 +401,22 @@
     }
 
     .accordion-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease;
+      display: none;
       background: #0d0b14;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .accordion-item.active > .accordion-content {
+      display: block;
     }
 
     .content-inner {
       padding: 16px;
-      border-top: 1px solid var(--border-color);
       font-size: 14px;
       color: var(--text-sub);
     }
 
-    /* 내부 중첩 아코디언 (양파형) */
+    /* 중첩(양파껍질) 하위 아코디언 */
     .sub-accordion-item {
       border: 1px solid #241f38;
       border-radius: 8px;
@@ -413,25 +427,30 @@
 
     .sub-accordion-header {
       width: 100%;
-      padding: 10px 14px;
+      padding: 11px 14px;
       background: transparent;
       border: none;
       color: var(--text-main);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 600;
       cursor: pointer;
       text-align: left;
     }
 
+    .sub-accordion-header:hover {
+      color: var(--gold-light);
+    }
+
     .sub-accordion-content {
       display: none;
-      padding: 10px 14px;
+      padding: 12px 14px;
       border-top: 1px solid #241f38;
       font-size: 13px;
-      color: #c4b5fd;
+      line-height: 1.7;
+      color: #d4cce8;
       background: #0a0910;
     }
 
@@ -451,15 +470,15 @@
     /* 3x3 패턴 잠금 */
     .pattern-grid {
       display: grid;
-      grid-template-columns: repeat(3, 56px);
+      grid-template-columns: repeat(3, 58px);
       gap: 14px;
       justify-content: center;
       margin: 16px auto;
     }
 
     .pattern-dot {
-      width: 56px;
-      height: 56px;
+      width: 58px;
+      height: 58px;
       border-radius: 50%;
       background: #1b182a;
       border: 2px solid var(--border-color);
@@ -487,29 +506,19 @@
       margin-top: 10px;
     }
 
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-      padding: 8px 14px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 13px;
-    }
-
     footer {
       text-align: center;
       font-size: 12px;
       color: var(--text-sub);
       margin-top: 32px;
-      padding: 16px;
+      padding: 18px;
       border-top: 1px solid var(--border-color);
     }
   </style>
 </head>
 <body>
 
-  <!-- 상단 헤더 & 35개국어 드롭다운 -->
+  <!-- 상단 헤더 & 35개국어 선택 -->
   <header>
     <div class="header-inner">
       <div class="brand">
@@ -529,7 +538,7 @@
 
   <main class="container">
 
-    <!-- 1. 실시간 자산 / 로봇 운영 / 주민 용돈 -->
+    <!-- 1. 실시간 자산 · 로봇 운영 · 주민 용돈 -->
     <section class="card">
       <h2 class="section-title" id="t-live-title">실시간 자산 · 로봇 운영 · 주민 용돈 현황</h2>
       <div class="live-grid">
@@ -573,17 +582,17 @@
           <span>■ 30% HK홀딩스</span>
           <span>■ 30% 로봇·인프라 확장</span>
           <span>■ 30% 주민 용돈·UBI</span>
-          <span>■ 10% 예비 유동성 & 인도적 기부(국경 없는 의사회)</span>
+          <span>■ 10% 예비 유동성 및 직접 기부(국경 없는 의사회)</span>
         </div>
       </div>
     </section>
 
-    <!-- 2. AI 컨설팅 삐니 통합 모듈 (입력 + 전송 집중) -->
+    <!-- 2. AI 컨설팅 삐니 단일 통합 모듈 -->
     <section class="card">
       <h2 class="section-title" id="t-ai-title">AI 컨설팅 삐니</h2>
       <div class="ai-box">
         <div class="ai-messages" id="aiMessages">
-          <div class="msg ai">안녕하세요, 혜공 형님! AI 컨설팅 삐니입니다. 궁금한 점을 아래에 입력하고 전송해 주세요.</div>
+          <div class="msg ai">안녕하세요, 혜공 형님! AI 컨설팅 삐니입니다. 궁금한 내용을 아래에 입력하고 전송해 주세요.</div>
         </div>
         <div class="ai-input-row">
           <input type="text" id="aiInput" class="ai-input" placeholder="질문이나 요청 내용을 입력하세요..." />
@@ -607,12 +616,12 @@
       </div>
     </section>
 
-    <!-- 4. QR 코드 & 패턴 잠금 아코디언 (누르면 펼쳐짐) -->
+    <!-- 4. QR 코드 & 패턴 잠금 (글자 클릭 시에만 펼쳐지는 아코디언) -->
     <section class="card">
-      <h2 class="section-title" id="t-sec-title">보안 및 연결 설정 (클릭하여 펼치기)</h2>
+      <h2 class="section-title" id="t-sec-title">보안 및 연결 설정 (글자를 누르면 펼쳐집니다)</h2>
       <div class="accordion-wrapper">
 
-        <!-- QR 코드 아코디언 -->
+        <!-- QR 코드 -->
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
             <span id="t-qr-btn">QR 코드</span>
@@ -621,19 +630,18 @@
           <div class="accordion-content">
             <div class="content-inner" style="text-align: center;">
               <div class="qr-box">
-                <!-- 간결한 SVG QR 코드 -->
                 <svg width="150" height="150" viewBox="0 0 29 29" xmlns="http://www.w3.org/2000/svg">
                   <rect width="29" height="29" fill="#ffffff"/>
                   <path d="M1,1h7v7h-7z M2,2v5h5v-5z M3,3h3v3h-3z M21,1h7v7h-7z M22,2v5h5v-5z M23,3h3v3h-3z M1,21h7v7h-7z M2,22v5h5v-5z M3,23h3v3h-3z M10,2h2v2h-2z M14,1h2v3h-2z M18,3h1v2h-1z M10,6h4v2h-4z M16,6h3v2h-3z M1,10h3v2h-3z M6,10h4v3h-4z M12,10h5v2h-5z M19,10h3v4h-3z M24,10h4v2h-4z M2,14h3v4h-3z M8,15h4v2h-4z M14,14h3v3h-3z M23,16h4v3h-4z M10,19h6v2h-6z M18,19h3v2h-3z M10,23h3v4h-3z M15,22h4v2h-4z M21,21h6v2h-6z M16,25h3v3h-3z M21,25h3v3h-3z M26,25h2v3h-2z" fill="#0a0910"/>
                 </svg>
               </div>
-              <p>공식 접속: <strong style="color: var(--gold-light);">https://hkwb.world</strong></p>
-              <p style="margin-top: 4px;">문의: support@hkwb.world</p>
+              <p>공식 도메인: <strong style="color: var(--gold-light);">https://hkwb.world</strong></p>
+              <p style="margin-top: 4px;">이메일 문의: support@hkwb.world</p>
             </div>
           </div>
         </div>
 
-        <!-- 패턴 잠금 아코디언 -->
+        <!-- 패턴 잠금 -->
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
             <span id="t-pattern-btn">패턴 잠금 (3x3 SHA-256)</span>
@@ -641,7 +649,7 @@
           </button>
           <div class="accordion-content">
             <div class="content-inner" style="text-align: center;">
-              <p>점을 순서대로 눌러 패턴을 입력하세요.</p>
+              <p>점을 순서대로 눌러 보안 패턴을 입력하세요.</p>
               <div class="pattern-grid" id="patternGrid">
                 <div class="pattern-dot" data-num="1">1</div>
                 <div class="pattern-dot" data-num="2">2</div>
@@ -665,73 +673,78 @@
       </div>
     </section>
 
-    <!-- 5. 백서 100선 / FAQ 20선 / 규제 항목 (양파형 아코디언 계층 구조) -->
+    <!-- 5. 백서 100선 · FAQ 20선 · 규제 및 약관 (양파형 아코디언 계층 구조) -->
     <section class="card">
-      <h2 class="section-title" id="t-docs-title">백서 · FAQ · 규제 및 법적 고지</h2>
+      <h2 class="section-title" id="t-docs-title">백서 100선 · FAQ 20선 · 규제 및 법적 고지</h2>
       <div class="accordion-wrapper">
 
         <!-- 백서 100선 -->
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span>백서 100선 (Whitepaper 100)</span>
+            <span>백서 100선 (클릭하여 펼치기)</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-content">
-            <div class="content-inner" id="whitepaperList"></div>
+            <div class="content-inner" id="whitepaper-container"></div>
           </div>
         </div>
 
         <!-- FAQ 20선 -->
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span>자주 묻는 질문 FAQ 20선</span>
+            <span>FAQ 20선 (클릭하여 펼치기)</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-content">
-            <div class="content-inner" id="faqList"></div>
+            <div class="content-inner" id="faq-container"></div>
           </div>
         </div>
 
-        <!-- 규제 / 법적 항목 -->
+        <!-- 규제 및 법적 항목 (서술형 전체) -->
         <div class="accordion-item">
           <button class="accordion-header" onclick="toggleAccordion(this)">
-            <span>규제 및 법적 항목 (KYC/AML · MiCA · Clarity · 디지털 자산법)</span>
+            <span>규제 및 약관 (KYC/AML · MiCA · Clarity · 디지털 자산법 · 개인정보 처리방침)</span>
             <span class="arrow">▼</span>
           </button>
           <div class="accordion-content">
             <div class="content-inner">
+
               <div class="sub-accordion-item">
                 <button class="sub-accordion-header" onclick="toggleSub(this)">
-                  <span>1. KYC / AML (고객확인 및 자금세탁방지)</span><span>+</span>
+                  <span>1. KYC / AML (고객 신원 확인 및 자금세탁방지) 상세 정책</span><span>+</span>
                 </button>
                 <div class="sub-accordion-content">
-                  모든 이용자는 신원 확인 절차와 자금 출처 모니터링 정책을 준수하며, 이상 거래 탐지 시 자동 보안 검증이 수행됩니다.
+                  HK-WEB3 디지털 뱅크는 국제 자금세탁방지기구(FATF)의 권고안을 엄격히 준수합니다. 모든 계정 활성화 전 단계에서 본인 인증(KYC)을 필수로 요구하며, 고액 거래 발생 시 자금의 출처(Source of Wealth)를 증명하는 온체인 추적 프로토콜이 작동합니다. 의심 거래 보고(STR) 기준에 부합하는 비정상적 접근이나 자금 흐름은 즉시 차단 및 정밀 검수를 거칩니다.
                 </div>
               </div>
+
               <div class="sub-accordion-item">
                 <button class="sub-accordion-header" onclick="toggleSub(this)">
-                  <span>2. MiCA (유럽 암호자산 시장법) 대응</span><span>+</span>
+                  <span>2. MiCA (유럽 암호자산 시장법) 준수 및 토큰 발행 규정</span><span>+</span>
                 </button>
                 <div class="sub-accordion-content">
-                  유럽연합 MiCA 기준에 따른 백서 투명성 공시, 준비금 분리 관리 및 이용자 보호 원칙을 준용합니다.
+                  유럽 연합의 암호자산 시장법(MiCA) 프레임워크에 발맞추어 백서 공시 의무를 투명하게 이행합니다. 준비금의 1:1 매칭 비율을 상시 유지하며, 급격한 시장 변동성으로부터 이용자를 보호하기 위한 예치금 분리 보관 원칙과 정기적인 준비금 검증 보고서 체계를 갖추어 운영합니다.
                 </div>
               </div>
+
               <div class="sub-accordion-item">
                 <button class="sub-accordion-header" onclick="toggleSub(this)">
-                  <span>3. Clarity (디지털 자산 명확성 법안) 준수</span><span>+</span>
+                  <span>3. Clarity (디지털 자산 명확성 법안) 및 관할권 가이드라인</span><span>+</span>
                 </button>
                 <div class="sub-accordion-content">
-                  자산의 성격 분류, 수탁·비수탁 지갑 경계, 거버넌스 책임 범위를 명확히 구분하여 고지합니다.
+                  증권형 자산과 유틸리티 기능의 법적 경계를 명확히 분리하여 운영하며, 수탁 및 비수탁 지갑의 책임 범위를 투명하게 구분합니다. 각 국가별 규제 당국의 가이드라인을 반영하여 국경 간 거래 시 발생할 수 있는 조세 의무 및 보고 절차를 이용자에게 사전에 고지합니다.
                 </div>
               </div>
+
               <div class="sub-accordion-item">
                 <button class="sub-accordion-header" onclick="toggleSub(this)">
-                  <span>4. 디지털 자산법 및 이용약관 · 개인정보 처리방침</span><span>+</span>
+                  <span>4. 디지털 자산 기본 약관 · 개인정보 처리방침 및 면책 조항</span><span>+</span>
                 </button>
                 <div class="sub-accordion-content">
-                  관련 국내외 디지털 자산 법령을 준수하며, 최소한의 개인정보만 암호화하여 처리하고 제3자 임의 제공을 금지합니다.
+                  수집된 최소한의 개인정보는 강력한 암호화 알고리즘(AES-256)을 통해 안전하게 저장되며, 제3자 임의 제공을 엄격히 금지합니다. 탈중앙화 프로토콜의 특성에 따라 개인 키(Private Key)와 보안 패턴은 전적으로 이용자 본인이 소유 및 관리합니다. 서비스 이용 약관에는 불가항력적인 네트워크 오류 및 외부 해킹 시도에 대한 보호 절차와 법적 책임 한계가 상세히 명시되어 있습니다.
                 </div>
               </div>
+
             </div>
           </div>
         </div>
@@ -798,10 +811,10 @@
         allowance: "주민 용돈 적립금",
         aiTitle: "AI 컨설팅 삐니",
         mediaTitle: "공식 채널 직통",
-        secTitle: "보안 및 연결 설정 (클릭하여 펼치기)",
+        secTitle: "보안 및 연결 설정 (글자를 누르면 펼쳐집니다)",
         qr: "QR 코드",
         pattern: "패턴 잠금 (3x3 SHA-256)",
-        docsTitle: "백서 · FAQ · 규제 및 법적 고지"
+        docsTitle: "백서 100선 · FAQ 20선 · 규제 및 법적 고지"
       },
       en: {
         title: "HK-WEB3 Smart Village Console",
@@ -816,7 +829,7 @@
         secTitle: "Security & Connection (Click to Expand)",
         qr: "QR Code",
         pattern: "Pattern Lock (3x3 SHA-256)",
-        docsTitle: "Whitepaper · FAQ · Regulations & Legal"
+        docsTitle: "Whitepaper 100 · FAQ 20 · Regulations & Legal"
       }
     };
 
@@ -847,7 +860,7 @@
     });
 
     /* ========================================
-     * 2. 초 단위 실시간 증감 카운터 (로봇/용돈)
+     * 2. 초 단위 실시간 증감 카운터
      * ======================================== */
     let totalAsset = 1250000000.0;
     let robotOps = 342800000.0;
@@ -904,7 +917,7 @@
         aiMsg.textContent = `삐니 응답: "${text}" 요청을 확인했습니다. HK-WEB3 콘솔 기준으로 안전하게 처리 중입니다.`;
         aiMessages.appendChild(aiMsg);
         aiMessages.scrollTop = aiMessages.scrollHeight;
-      }, 450);
+      }, 400);
     }
 
     aiSendBtn.addEventListener("click", sendAiMessage);
@@ -913,29 +926,16 @@
     });
 
     /* ============================
-     * 4. 아코디언 토글 함수
+     * 4. 양파형 아코디언 토글 함수
      * ============================ */
     function toggleAccordion(button) {
-      const item = button.parentElement;
-      const content = button.nextElementSibling;
-      const isOpen = item.classList.toggle("active");
-
-      if (isOpen) {
-        content.style.maxHeight = content.scrollHeight + 400 + "px";
-      } else {
-        content.style.maxHeight = null;
-      }
+      button.parentElement.classList.toggle("active");
     }
 
     function toggleSub(button) {
       const subItem = button.parentElement;
       const isOpen = subItem.classList.toggle("open");
       button.lastElementChild.textContent = isOpen ? "−" : "+";
-
-      const parentContent = button.closest(".accordion-content");
-      if (parentContent && parentContent.style.maxHeight) {
-        parentContent.style.maxHeight = parentContent.scrollHeight + 200 + "px";
-      }
     }
 
     /* ============================
@@ -977,39 +977,39 @@
       patternStatus.textContent = `SHA-256 검증 완료: ${hashHex.slice(0, 16)}...`;
     }
 
-    /* ============================
-     * 6. 백서 100선 & FAQ 20선 생성
-     * ============================ */
-    const whitepaperList = document.getElementById("whitepaperList");
+    /* ========================================
+     * 6. 백서 100선 & FAQ 20선 서술형 생성
+     * ======================================== */
+    const wpContainer = document.getElementById("whitepaper-container");
     for (let i = 1; i <= 100; i++) {
-      const div = document.createElement("div");
-      div.className = "sub-accordion-item";
-      div.innerHTML = `
+      const item = document.createElement("div");
+      item.className = "sub-accordion-item";
+      item.innerHTML = `
         <button class="sub-accordion-header" onclick="toggleSub(this)">
-          <span>백서 #${String(i).padStart(3, "0")} · HK-WEB3 핵심 설계 항목 ${i}</span>
+          <span>제${String(i).padStart(3, "0")}장 · HKWB 분산 금융 아키텍처 및 프로토콜 설계</span>
           <span>+</span>
         </button>
         <div class="sub-accordion-content">
-          HK-WEB3(hkwb.world) 디지털 뱅크 백서 제${i}항: 분산 연동망 안정성, 투명한 수익 배분(30:30:30), 그리고 사용자 보안 보호 원칙을 기반으로 설계되었습니다.
+          본 항목(${i})에서는 HKWB 메인넷과 연동되는 노드 검증 메커니즘, 스마트 컨트랙트 실행 조건, 그리고 자산의 안전한 락업 구조를 상세히 기술합니다. 모든 수익 배분(30:30:30:10)과 거래 내역은 투명하게 기록되며 임의 변조가 불가능하도록 설계되어 있습니다.
         </div>
       `;
-      whitepaperList.appendChild(div);
+      wpContainer.appendChild(item);
     }
 
-    const faqList = document.getElementById("faqList");
+    const faqContainer = document.getElementById("faq-container");
     for (let i = 1; i <= 20; i++) {
-      const div = document.createElement("div");
-      div.className = "sub-accordion-item";
-      div.innerHTML = `
+      const item = document.createElement("div");
+      item.className = "sub-accordion-item";
+      item.innerHTML = `
         <button class="sub-accordion-header" onclick="toggleSub(this)">
-          <span>FAQ #${String(i).padStart(2, "0")} · 자주 묻는 질문 ${i}</span>
+          <span>Q${String(i).padStart(2, "0")}. HK-WEB3 이용 중 발생하는 주요 상황별 처리 기준은 무엇인가요?</span>
           <span>+</span>
         </button>
         <div class="sub-accordion-content">
-          답변 ${i}: HK-WEB3는 채굴 없이 실시간 운용 자산 및 로봇 운영 수익, 주민 용돈 적립 흐름을 투명하게 시각화하며, 모든 설정은 아코디언 메뉴에서 간편하게 제어할 수 있습니다.
+          <strong>답변 ${i}:</strong> 이용자의 자산 보호를 최우선 원칙으로 삼으며, 모든 예치금 이자와 로봇 운영 수익 및 주민 용돈 정산 흐름은 프로토콜 규정에 따라 자동 반영됩니다. 이상 거래가 감지될 경우 즉시 보안 검증이 작동하여 자산을 안전하게 보호합니다.
         </div>
       `;
-      faqList.appendChild(div);
+      faqContainer.appendChild(item);
     }
   </script>
 </body>
