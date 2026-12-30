@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HKWB · 스마트 빌리지 웹3 디지털 뱅크</title>
-  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
       --bg: #050913;
@@ -16,7 +15,6 @@
       --gold: #f5b942;
       --cyan: #38bdf8;
       --ok: #22c55e;
-      --warn: #f59e0b;
     }
     * { box-sizing: border-box; }
     body {
@@ -196,7 +194,7 @@
       </div>
       <div class="controls">
         <select id="langSelect" aria-label="60개국 언어 선택"></select>
-        <button id="piBtn" class="primary">Pi SDK v2.0 연결</button>
+        <button id="piBtn" class="primary">지갑 연동 시뮬레이션</button>
         <button id="autoBtn">5초 전환: ON</button>
       </div>
     </header>
@@ -213,11 +211,11 @@
         <div class="box"><div class="pct">30%</div><div id="sOps">운영자본</div></div>
       </div>
       <div class="pay-bar">
-        <strong style="font-size:12px;">Pi SDK v2.0 결제</strong>
+        <strong style="font-size:12px;">로컬 결제 시뮬레이션</strong>
         <input id="payAmount" type="number" step="0.1" min="0.1" value="1.0" style="width:90px;" aria-label="결제 수량" />
-        <input id="payMemo" type="text" value="HKWB Payment (ljw2358)" style="flex:1;min-width:180px;" aria-label="결제 메모" />
-        <button id="payBtn" class="primary">결제 요청</button>
-        <span class="mono" id="sdkBadge">SDK 상태: 확인 중</span>
+        <input id="payMemo" type="text" value="HKWB Local Settlement (ljw2358)" style="flex:1;min-width:180px;" aria-label="결제 메모" />
+        <button id="payBtn" class="primary">결제 기록</button>
+        <span class="mono" id="sdkBadge">모드: 단독 실행 (외부 SDK 미로드)</span>
       </div>
     </section>
 
@@ -253,10 +251,10 @@
           <div style="flex:1;min-width:200px;">
             <div style="font-size:12px;color:var(--muted);">연결 대상: <span class="mono">https://hkwb.world/?ref=ljw2358</span></div>
             <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-              <input id="askInput" type="text" placeholder="ASI 삐니에게 질문 (예: 30:30:30, SDK, SHA-256, KYC)" style="flex:1;min-width:160px;" />
+              <input id="askInput" type="text" placeholder="ASI 삐니에게 질문 (예: 30:30:30, SHA-256, KYC)" style="flex:1;min-width:160px;" />
               <button id="askBtn" class="primary">문의</button>
             </div>
-            <div id="askReply" style="font-size:12px;margin-top:8px;color:#fde68a;">ASI 삐니 대기 중: 배분·SDK·보안·규제·로케일 문의를 입력하세요.</div>
+            <div id="askReply" style="font-size:12px;margin-top:8px;color:#fde68a;">ASI 삐니 대기 중: 배분·보안·규제·로케일 문의를 입력하세요.</div>
           </div>
         </div>
       </section>
@@ -278,7 +276,7 @@
       <details>
         <summary>3. 이용약관 및 개인정보 처리방침 · 고객지원</summary>
         <ul class="scroll-list">
-          <li><strong>이용약관:</strong> hkwb.world 및 ljw2358.github.io/HKWB 콘솔은 스마트 빌리지 원장·결제 시뮬레이션 및 연동 인터페이스를 제공합니다.</li>
+          <li><strong>이용약관:</strong> hkwb.world 및 ljw2358.github.io/HKWB 콘솔은 스마트 빌리지 원장·정산 시뮬레이션 및 연동 인터페이스를 제공합니다.</li>
           <li><strong>개인정보 처리방침:</strong> 패턴 락은 평문 대신 솔트 기반 SHA-256 다이제스트로만 검증하며, 외부 수탁·법정연계 시 별도 동의 절차를 따릅니다.</li>
           <li><strong>이메일:</strong> support@hkwb.world · 기준 ID: ljw2358</li>
         </ul>
@@ -294,7 +292,7 @@
         </ul>
       </details>
 
-      <div class="log" id="eventLog">[초기화] HKWB 단일 index.html 준비 완료 · Pi SDK v2.0 포함 · 기준 ID: ljw2358 · 채굴 OFF</div>
+      <div class="log" id="eventLog">[초기화] HKWB 단독 index.html 준비 완료 · 기준 ID: ljw2358 · 채굴 OFF</div>
     </section>
   </div>
 
@@ -386,7 +384,7 @@
       "HKWB 비전 및 빌리지 원장 개요","채굴 제거 선언과 지속가능성","30:30:30 배분 철학",
       "글로벌 UBI 풀 설계","HK홀딩스 투자·인도적 지원 구조","운영자본 건전성 기준",
       "기준 ID ljw2358 식별 체계","다중 허브 분산 라우팅","실시간 정산 완결성",
-      "스마트 빌리지 로컬 결제","Pi SDK v2.0 인증 흐름","결제 콜백 및 예외 처리",
+      "스마트 빌리지 로컬 결제","단독 실행 정산 흐름","결제 기록 및 예외 처리",
       "2×5 스테이지 순환 아키텍처","5초 동기화 타이머 정책","오프라인 폴백 모드",
       "3×3 패턴 락 보안 모델","솔트 기반 SHA-256 검증","로컬 저장소 격리 원칙",
       "키 회전 및 복구 절차","위험 탐지 및 이상 거래 차단","60개국 로케일 확장성",
@@ -404,7 +402,7 @@
 
     const FAQS = [
       "HKWB는 무엇인가요? 스마트 빌리지 기반 웹3 디지털 뱅크 콘솔입니다.",
-      "Pi 채굴 기능이 남아 있나요? 아니요, 본 콘솔에서 채굴 기능을 제거했습니다.",
+      "채굴 기능이 남아 있나요? 아니요, 본 콘솔에서 채굴 기능을 제거했습니다.",
       "수익 배분은 어떻게 되나요? UBI 30%, HK홀딩스 30%, 운영자본 30% 기준입니다.",
       "기준 ID는 무엇인가요? ljw2358입니다.",
       "지원 국가는 몇 개국인가요? 60개국 로케일을 셀렉트에 등록했습니다.",
@@ -417,7 +415,7 @@
       "Travel Rule은 무엇을 다루나요? 일정 기준 이상 이전 시 발신·수신 정보를 연계합니다.",
       "EU MiCA는 어떻게 반영되나요? 유럽 관할권 공시·수탁 요건 검토에 연동합니다.",
       "US CLARITY/GENIUS는 어떻게 다루나요? 미국 규제 기준에 맞춰 단계 반영합니다.",
-      "Pi SDK 연결은 어떻게 동작하나요? window.Pi v2.0 인증·결제 콜백을 호출합니다.",
+      "단독 실행 모드는 어떻게 동작하나요? 외부 SDK 없이도 브라우저에서 바로 정산 기록을 테스트합니다.",
       "자동 전환을 끌 수 있나요? 상단 5초 전환 버튼으로 끌 수 있습니다.",
       "모바일 화면에서도 보이나요? 반응형으로 2열·1열 자동 정렬됩니다.",
       "단일 index.html로 배포되나요? 네, 바로 GitHub Pages에 올릴 수 있습니다.",
@@ -432,79 +430,6 @@
       logEl.scrollTop = logEl.scrollHeight;
     };
 
-    // Pi SDK v2.0 모듈
-    const HKWB_PI = {
-      ready: false,
-      user: null,
-      init(sandbox = false) {
-        if (!window.Pi || typeof window.Pi.init !== "function") {
-          document.getElementById("sdkBadge").textContent = "SDK 상태: 시뮬레이션 모드";
-          return false;
-        }
-        try {
-          window.Pi.init({ version: "2.0", sandbox });
-          this.ready = true;
-          document.getElementById("sdkBadge").textContent = "SDK 상태: Pi SDK v2.0 준비 완료";
-          return true;
-        } catch (err) {
-          document.getElementById("sdkBadge").textContent = "SDK 상태: 초기화 오류";
-          addLog(`Pi.init 오류: ${err?.message || err}`);
-          return false;
-        }
-      },
-      async connect() {
-        if (!this.ready && !this.init(false)) return { simulated: true, user: "ljw2358" };
-        const auth = await window.Pi.authenticate(["username", "payments"], async (payment) => {
-          addLog(`미완료 결제 발견: ${payment?.identifier || "unknown"}`);
-          try {
-            await fetch("/api/pi/incomplete", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ paymentId: payment.identifier, txid: payment.transaction?.txid })
-            });
-          } catch { addLog("서버 /api/pi/incomplete 미연결"); }
-        });
-        this.user = auth.user;
-        return { simulated: false, auth };
-      },
-      async pay(amount, memo, metadata = {}) {
-        if (!window.Pi || !this.ready || typeof window.Pi.createPayment !== "function") {
-          return { simulated: true, amount, memo };
-        }
-        return new Promise((resolve, reject) => {
-          window.Pi.createPayment(
-            { amount, memo, metadata: { ...metadata, ref: "ljw2358" } },
-            {
-              onReadyForServerApproval: async (paymentId) => {
-                addLog(`결제 승인 대기: ${paymentId}`);
-                try {
-                  await fetch("/api/pi/approve", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ paymentId })
-                  });
-                } catch { addLog("서버 /api/pi/approve 미연결"); }
-              },
-              onReadyForServerCompletion: async (paymentId, txid) => {
-                addLog(`결제 완료 처리: ${paymentId} / txid=${txid}`);
-                try {
-                  await fetch("/api/pi/complete", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ paymentId, txid })
-                  });
-                } catch { addLog("서버 /api/pi/complete 미연결"); }
-                resolve({ paymentId, txid });
-              },
-              onCancel: (paymentId) => reject(new Error("취소됨:" + paymentId)),
-              onError: (err) => reject(err)
-            }
-          );
-        });
-      }
-    };
-
-    // 삼선 드로어
     const drawer = document.getElementById("drawerMenu");
     const drawerBg = document.getElementById("drawerBg");
     const setDrawer = (open) => {
@@ -549,7 +474,6 @@
       const li = document.createElement("li"); li.textContent = q; faq20.appendChild(li);
     });
 
-    // QR 매트릭스 렌더
     (function drawQrPlaceholder() {
       const c = document.getElementById("qrCanvas");
       const ctx = c.getContext("2d");
@@ -577,7 +501,6 @@
       }
     })();
 
-    // 3x3 패턴 락 (솔트 + SHA-256)
     let picked = [];
     const dots = document.getElementById("dots");
     for (let n = 1; n <= 9; n++) {
@@ -635,7 +558,7 @@
         clearPatternSelection("잠금 해제 검증 성공");
         addLog("패턴 SHA-256 검증 성공");
       } else {
-        document.getElementById("shaVal").textContent = `SHA-256 불일치`;
+        document.getElementById("shaVal").textContent = "SHA-256 불일치";
         clearPatternSelection("패턴이 일치하지 않습니다.");
         addLog("패턴 SHA-256 검증 실패");
       }
@@ -647,7 +570,6 @@
       addLog("패턴 입력 초기화");
     };
 
-    // 2x5 자동 전환
     let idx = 0, auto = true;
     const paintStage = () => {
       document.querySelectorAll(".stage").forEach((el, i) => el.classList.toggle("active", i === idx));
@@ -665,39 +587,25 @@
       addLog(`2×5 자동 전환 ${auto ? "활성화" : "일시정지"}`);
     };
 
-    // Pi SDK 연결 및 결제 이벤트 (버튼 락 적용)
     const piBtn = document.getElementById("piBtn");
     const payBtn = document.getElementById("payBtn");
 
-    piBtn.onclick = async () => {
+    piBtn.onclick = () => {
       const lang = langSelect.value;
       const d = I18N[lang] || I18N["en-US"];
-      piBtn.disabled = true;
-      try {
-        const res = await HKWB_PI.connect();
-        document.getElementById("vWallet").textContent = res.simulated ? `${d.on} (시뮬레이션)` : d.on;
-        addLog(res.simulated ? "Pi SDK 미탑재 환경: 시뮬레이션 연결" : "Pi SDK v2.0 인증 성공");
-      } catch (err) {
-        document.getElementById("vWallet").textContent = "인증 취소/오류";
-        addLog(`Pi SDK v2.0 인증 실패: ${err?.message || err}`);
-      } finally {
-        piBtn.disabled = false;
-      }
+      document.getElementById("vWallet").textContent = `${d.on} (단독)`;
+      addLog("지갑 연동 시뮬레이션 완료 · 기준 ID: ljw2358");
     };
 
-    payBtn.onclick = async () => {
+    payBtn.onclick = () => {
       const amount = parseFloat(document.getElementById("payAmount").value);
-      const memo = document.getElementById("payMemo").value.trim() || "HKWB Payment";
+      const memo = document.getElementById("payMemo").value.trim() || "HKWB Local Settlement";
       if (!Number.isFinite(amount) || amount <= 0) { addLog("유효한 결제 수량을 입력하세요."); return; }
       payBtn.disabled = true;
-      try {
-        const res = await HKWB_PI.pay(amount, memo);
-        addLog(res.simulated ? `[시뮬레이션 결제] ${res.amount} Pi · ${res.memo}` : `[실결제 완료] ${res.paymentId} · txid=${res.txid}`);
-      } catch (err) {
-        addLog(`결제 중단/오류: ${err?.message || err}`);
-      } finally {
+      setTimeout(() => {
+        addLog(`[로컬 기록] ${amount} 단위 · ${memo} · 30:30:30 반영`);
         payBtn.disabled = false;
-      }
+      }, 200);
     };
 
     langSelect.onchange = (e) => {
@@ -720,16 +628,12 @@
       const q = document.getElementById("askInput").value.trim();
       const out = document.getElementById("askReply");
       if (!q) { out.textContent = "질문을 입력해 주세요."; return; }
-      if (/sdk|결제|pi/i.test(q)) out.textContent = "Pi SDK v2.0 스크립트, 초기화, 인증, 4단계 결제 콜백 및 버튼 락이 포함되어 있습니다.";
-      else if (/30|배분|ubi/i.test(q)) out.textContent = "30:30:30 기준: 글로벌 UBI 30%, HK홀딩스 30%, 운영자본 30% (ljw2358).";
+      if (/30|배분|ubi/i.test(q)) out.textContent = "30:30:30 기준: 글로벌 UBI 30%, HK홀딩스 30%, 운영자본 30% (ljw2358).";
       else if (/sha|패턴|락/i.test(q)) out.textContent = "랜덤 솔트 + SHA-256 해시로 저장하며 해제 검증 버튼으로 비교합니다.";
       else if (/삼선|메뉴/i.test(q)) out.textContent = "좌측 상단 ☰ 메뉴에 8대 분산 연동망(SK 제외), 백서 50선, FAQ 20선, 약관, 이메일, 규제 안내가 있습니다.";
       else out.textContent = `접수됨: "${q}" — 백서 50선·FAQ 20선 및 support@hkwb.world 기준 안내.`;
       addLog(`ASI 삐니 질의: ${q}`);
     };
-
-    HKWB_PI.init(false);
   </script>
 </body>
 </html>
-
